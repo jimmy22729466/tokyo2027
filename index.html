@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2027 TOKYO 無腦手帳</title>
+  <!-- Google Fonts: Zen Maru Gothic & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#1F2937',
+            paper: '#FFF9EE',
+            sunny: '#FFD93D',
+            cream: '#FFF4D2',
+            skyPop: '#38BDF8',
+            mint: '#14B8A6',
+            coral: '#FF6B6B',
+            lavender: '#A78BFA',
+            pinkSoft: '#FFF0F6',
+            pinkPop: '#F472B6',
+          },
+          fontFamily: {
+            jp: ['Zen Maru Gothic', 'Noto Sans TC', 'sans-serif'],
+            sans: ['Noto Sans TC', 'Zen Maru Gothic', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --ink: #1F2937;
+      --paper: #FFF9EE;
+      --grid: #EFE5D1;
+      --sunny: #FFD93D;
+      --cream: #FFF4D2;
+      --sky: #38BDF8;
+      --mint: #14B8A6;
+      --coral: #FF6B6B;
+      --lavender: #A78BFA;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: 'Noto Sans TC', 'Zen Maru Gothic', sans-serif;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* 頂部 Sticky 雙列導覽殼（無底部導覽列） */
+    .top-sticky-shell {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+      background: rgba(255, 249, 238, 0.96);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--ink);
+      box-shadow: 0 3px 0 rgba(31, 41, 55, 0.08);
+    }
+
+    .top-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 6px 12px 7px;
+    }
+
+    .top-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 36px;
+      margin-bottom: 6px;
+    }
+
+    .top-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .top-tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      padding: 4px 2px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      background: transparent;
+      color: #4B5563;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.15;
+      cursor: pointer;
+      transition: background-color 0.12s ease, transform 0.08s ease;
+    }
+    .top-tab-btn:active { transform: translateY(1px); }
+    .top-tab-btn.active {
+      background: var(--sunny);
+      color: var(--ink);
+      border-color: var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* 主容器：自然高度 + 超大底部緩衝 */
+    .main-container {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 12px 14px calc(150px + env(safe-area-inset-bottom, 24px));
+    }
+
+    /* 貼紙卡片 */
+    .sticker-card {
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 3px 3px 0 var(--ink);
+      position: relative;
+    }
+
+    .sticker-card-sm {
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 var(--ink);
+      position: relative;
+    }
+
+    .spot-card-interactive {
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+    .spot-card-interactive:active { transform: translateY(1px); }
+
+    .btn-pop {
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      cursor: pointer;
+    }
+    .btn-pop:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+
+    /* 附近亮點展開面板 */
+    .highlight-panel {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 2px dashed rgba(31, 41, 55, 0.22);
+      animation: fadeIn 0.16s ease-out;
+    }
+
+    .highlight-subcard {
+      background: #FFFDF7;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 9px 10px;
+      box-shadow: 2px 2px 0 rgba(31, 41, 55, 0.12);
+    }
+
+    /* 🔥 話題美食補齊卡片 */
+    .food-card {
+      background: linear-gradient(135deg, #FFF1EE 0%, #FFE4EC 100%);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 3px 3px 0 var(--ink);
+      position: relative;
+    }
+    .food-item-box {
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: 2px 2px 0 rgba(31, 41, 55, 0.12);
+    }
+    .washi-coral { background: repeating-linear-gradient(-45deg, rgba(255,107,107,0.82), rgba(255,107,107,0.82) 6px, rgba(255,180,180,0.82) 6px, rgba(255,180,180,0.82) 12px); }
+    .washi-sunny { background: repeating-linear-gradient(-45deg, rgba(255,217,61,0.92), rgba(255,217,61,0.92) 6px, rgba(255,238,168,0.92) 6px, rgba(255,238,168,0.92) 12px); }
+    .washi-mint { background: repeating-linear-gradient(-45deg, rgba(20,184,166,0.82), rgba(20,184,166,0.82) 6px, rgba(153,246,228,0.82) 6px, rgba(153,246,228,0.82) 12px); }
+    .washi-sky { background: repeating-linear-gradient(-45deg, rgba(56,189,248,0.82), rgba(56,189,248,0.82) 6px, rgba(186,230,253,0.82) 6px, rgba(186,230,253,0.82) 12px); }
+    .washi-lav { background: repeating-linear-gradient(-45deg, rgba(167,139,250,0.86), rgba(167,139,250,0.86) 6px, rgba(221,214,254,0.86) 6px, rgba(221,214,254,0.86) 12px); }
+
+    /* 時間軸虛線與點對點交通卡 */
+    .timeline-connector {
+      position: relative;
+      padding: 8px 0 8px 20px;
+    }
+    .timeline-connector::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      border-left: 3px dashed #C7BCA6;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: 1px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--sunny);
+      border: 2px solid var(--ink);
+      z-index: 2;
+    }
+
+    .route-card {
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 2.5px 2.5px 0 var(--ink);
+      overflow: hidden;
+    }
+
+    .route-header {
+      width: 100%;
+      background: var(--cream);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .route-opt-btn {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 8px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: #FFFFFF;
+      color: var(--ink);
+      cursor: pointer;
+      flex: 1;
+      text-align: center;
+    }
+    .route-opt-btn.active-a {
+      background: var(--mint);
+      color: #FFFFFF;
+    }
+    .route-opt-btn.active-b {
+      background: var(--lavender);
+      color: #FFFFFF;
+    }
+
+    /* 登機證撕票線 */
+    .ticket-divider {
+      border-top: 2px dashed rgba(31, 41, 55, 0.25);
+      position: relative;
+      margin: 14px -16px;
+    }
+    .ticket-divider::before,
+    .ticket-divider::after {
+      content: '';
+      position: absolute;
+      top: -11px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+    }
+    .ticket-divider::before { left: -12px; }
+    .ticket-divider::after { right: -12px; }
+
+    .barcode {
+      height: 28px;
+      background: repeating-linear-gradient(
+        90deg,
+        #1F2937 0px, #1F2937 2px,
+        transparent 2px, transparent 4px,
+        #1F2937 4px, #1F2937 7px,
+        transparent 7px, transparent 9px,
+        #1F2937 9px, #1F2937 11px,
+        transparent 11px, transparent 14px
+      );
+      opacity: 0.85;
+    }
+
+    .check-box {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 8px;
+      border: 2px solid var(--ink);
+      background: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .check-box.checked {
+      background: var(--mint);
+      color: #FFFFFF;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Toast 固定於頂部導覽列正下方 */
+    #toast {
+      position: fixed;
+      top: 112px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: var(--ink);
+      color: #FFF9EE;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 2px solid var(--sunny);
+      box-shadow: 3px 3px 0 rgba(31, 41, 55, 0.25);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 置中彈窗 Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 41, 55, 0.6);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 82dvh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 18px;
+    }
+
+    .fade-in { animation: fadeIn 0.18s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 頂部 Sticky 雙列導覽殼 ==================== -->
+  <header class="top-sticky-shell">
+    <div class="top-inner">
+      <!-- Row 1: 品牌膠囊標題 + 回飯店緊急鈕 -->
+      <div class="top-row-1">
+        <div class="inline-flex items-center gap-1.5 bg-white border-2 border-ink rounded-full px-3 py-1 shadow-[2px_2px_0_#1F2937] min-w-0">
+          <span class="font-jp font-black text-[13.5px] tracking-tight text-ink whitespace-nowrap">2027 TOKYO 無腦手帳</span>
+          <span class="text-[10px] font-black bg-sunny text-ink border border-ink px-1.5 py-0.5 rounded-full whitespace-nowrap">01/08-13</span>
+        </div>
+        <button onclick="openModal('sosHotelModal')" aria-label="回飯店急救卡" class="btn-pop shrink-0 bg-coral text-white px-3 py-1 rounded-full text-[11.5px] font-black flex items-center gap-1 whitespace-nowrap">
+          <span>🏠</span><span>回飯店</span>
+        </button>
+      </div>
+
+      <!-- Row 2: 5 格膠囊分頁 -->
+      <nav class="top-nav-grid" aria-label="主導覽">
+        <button class="top-tab-btn active" data-tab="itinerary" onclick="switchTab('itinerary')">
+          <span class="text-base leading-none">🗓️</span><span>行程</span>
+        </button>
+        <button class="top-tab-btn" data-tab="checklist" onclick="switchTab('checklist')">
+          <span class="text-base leading-none">✅</span><span>行前</span>
+        </button>
+        <button class="top-tab-btn" data-tab="info" onclick="switchTab('info')">
+          <span class="text-base leading-none">✈️</span><span>機酒</span>
+        </button>
+        <button class="top-tab-btn" data-tab="jp" onclick="switchTab('jp')">
+          <span class="text-base leading-none">💬</span><span>日語</span>
+        </button>
+        <button class="top-tab-btn" data-tab="tools" onclick="switchTab('tools')">
+          <span class="text-base leading-none">🧮</span><span>工具</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== 主內容區 ==================== -->
+  <main class="main-container">
+
+    <!-- 1. 行程分頁 -->
+    <section id="tab-itinerary" class="tab-panel fade-in">
+      <!-- 天數膠囊列 -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 -mx-3.5 px-3.5" id="dayTabs"></div>
+
+      <!-- 並排開關控制列 -->
+      <div class="grid grid-cols-3 gap-1.5 mt-1 mb-3">
+        <button id="toggleAllRoutesBtn" onclick="toggleAllRoutes()" class="btn-pop bg-white text-ink text-[10.5px] font-black py-1.5 px-1.5 rounded-full flex items-center justify-center gap-0.5 whitespace-nowrap">
+          <span>🧭</span><span id="toggleAllRoutesLabel">全展開路線</span>
+        </button>
+        <button id="toggleAllHighlightsBtn" onclick="toggleAllHighlights()" class="btn-pop bg-cream text-ink text-[10.5px] font-black py-1.5 px-1.5 rounded-full flex items-center justify-center gap-0.5 whitespace-nowrap">
+          <span>✨</span><span id="toggleAllHighlightsLabel">附近亮點全開</span>
+        </button>
+        <button id="toggleFoodBtn" onclick="toggleFoodRecs()" class="btn-pop bg-coral text-white text-[10.5px] font-black py-1.5 px-1.5 rounded-full flex items-center justify-center gap-0.5 whitespace-nowrap">
+          <span>🔥</span><span id="toggleFoodLabel">餐食推薦總覽</span>
+        </button>
+      </div>
+
+      <!-- 行程內容 -->
+      <div id="dayContent" class="space-y-1"></div>
+    </section>
+
+    <!-- 2. 行前分頁 -->
+    <section id="tab-checklist" class="tab-panel hidden fade-in">
+      <div class="sticker-card p-4 mb-4">
+        <div class="washi washi-mint"></div>
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <h2 class="font-jp text-lg font-black">🎒 行前核對清單</h2>
+            <p id="checklistSummary" class="text-xs font-bold text-[#4B5563]">已完成 0 / 0 項</p>
+          </div>
+          <div id="checklistPercent" class="font-jp text-2xl font-black text-mint">0%</div>
+        </div>
+        <div class="w-full h-4 bg-[#F1ECE0] border-2 border-ink rounded-full overflow-hidden">
+          <div id="checklistBar" class="h-full bg-mint transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <div id="checklistCongrats" class="hidden mt-3 p-2 rounded-xl bg-sunny border-2 border-ink text-center font-jp font-black text-sm">
+          準備完畢！出發去東京囉 🎉✨
+        </div>
+        <div class="mt-3 flex justify-end">
+          <button onclick="resetChecklist()" class="btn-pop bg-cream text-xs font-black px-3 py-1 rounded-full">↺ 重置預設</button>
+        </div>
+      </div>
+
+      <!-- 新增項目 -->
+      <div class="sticker-card-sm p-3.5 mb-4">
+        <div class="text-xs font-black mb-2">＋ 新增自訂項目</div>
+        <div class="flex gap-2 mb-2">
+          <select id="newCheckCat" class="border-2 border-ink rounded-xl px-2 py-2 text-xs font-bold bg-paper focus:outline-none">
+            <option value="prep">📝 行前準備</option>
+            <option value="money">💳 證件貨幣</option>
+            <option value="elec">📷 電子用品</option>
+            <option value="cloth">👗 衣物配件</option>
+            <option value="personal">🧴 個人藥物</option>
+          </select>
+          <input id="newCheckText" type="text" placeholder="輸入項目名稱..." class="flex-1 min-w-0 border-2 border-ink rounded-xl px-3 py-2 text-xs font-bold bg-paper focus:outline-none" />
+        </div>
+        <button onclick="addChecklistItem()" class="btn-pop w-full bg-coral text-white text-xs font-black py-2 rounded-xl">加入清單</button>
+      </div>
+
+      <div id="checklistContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- 3. 機酒分頁 -->
+    <section id="tab-info" class="tab-panel hidden fade-in space-y-4">
+      <div class="sticker-card-sm p-3 bg-sunny text-xs font-bold leading-relaxed">
+        💡 <strong>貼心提醒：</strong>航班代碼與起降時間請以登機證與航空公司最新公告為準。
+      </div>
+
+      <!-- 去程登機證 -->
+      <div class="sticker-card p-4 overflow-hidden">
+        <div class="washi washi-coral"></div>
+        <div class="flex items-center justify-between mb-3">
+          <span class="pill-tag bg-coral text-white">去程登機證 OUTBOUND</span>
+          <span class="font-jp font-black text-xs">2027/01/08 (五)</span>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-center flex-1">
+            <div class="font-jp text-3xl font-black text-ink">KHH</div>
+            <div class="text-[11px] font-bold text-[#4B5563]">高雄機場 T1</div>
+            <div class="font-jp text-lg font-black text-coral">13:05</div>
+          </div>
+          <div class="flex flex-col items-center px-2">
+            <span class="text-[10px] font-black bg-[#FFF0F0] border-2 border-ink rounded-full px-2 py-0.5 mb-1">CL126</span>
+            <span class="text-xl leading-none">✈️</span>
+          </div>
+          <div class="text-center flex-1">
+            <div class="font-jp text-3xl font-black text-ink">NRT</div>
+            <div class="text-[11px] font-bold text-[#4B5563]">成田機場 T2</div>
+            <div class="font-jp text-lg font-black text-coral">17:25</div>
+          </div>
+        </div>
+        <div class="ticket-divider"></div>
+        <div class="flex items-center justify-between gap-3">
+          <div class="text-[11px] font-bold text-[#4B5563]">
+            <div>FLIGHT: <strong class="text-ink">CL126</strong></div>
+            <div>TERMINAL: <strong class="text-ink">T1 → T2</strong></div>
+          </div>
+          <div class="barcode flex-1 max-w-[140px]"></div>
+        </div>
+      </div>
+
+      <!-- 回程登機證 -->
+      <div class="sticker-card p-4 overflow-hidden">
+        <div class="washi washi-sunny"></div>
+        <div class="flex items-center justify-between mb-3">
+          <span class="pill-tag bg-sunny text-ink">回程登機證 RETURN</span>
+          <span class="font-jp font-black text-xs">2027/01/13 (三)</span>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-center flex-1">
+            <div class="font-jp text-3xl font-black text-ink">NRT</div>
+            <div class="text-[11px] font-bold text-[#4B5563]">成田機場 T2</div>
+            <div class="font-jp text-lg font-black text-[#C28500]">13:20</div>
+          </div>
+          <div class="flex flex-col items-center px-2">
+            <span class="text-[10px] font-black bg-cream border-2 border-ink rounded-full px-2 py-0.5 mb-1">CL103</span>
+            <span class="text-xl leading-none">✈️</span>
+          </div>
+          <div class="text-center flex-1">
+            <div class="font-jp text-3xl font-black text-ink">KHH</div>
+            <div class="text-[11px] font-bold text-[#4B5563]">高雄機場 T1</div>
+            <div class="font-jp text-lg font-black text-[#C28500]">16:50</div>
+          </div>
+        </div>
+        <div class="ticket-divider"></div>
+        <div class="flex items-center justify-between gap-3">
+          <div class="text-[11px] font-bold text-[#4B5563]">
+            <div>FLIGHT: <strong class="text-ink">CL103</strong></div>
+            <div>TERMINAL: <strong class="text-ink">T2 → T1</strong></div>
+          </div>
+          <div class="barcode flex-1 max-w-[140px]"></div>
+        </div>
+      </div>
+
+      <!-- 住宿卡 -->
+      <div class="sticker-card p-4">
+        <div class="washi washi-sky"></div>
+        <div class="flex items-center gap-2 mb-2">
+          <span class="pill-tag bg-skyPop text-ink">🏨 住宿</span>
+          <span class="text-xs font-bold text-[#4B5563]">2027/01/08 – 01/13</span>
+        </div>
+        <h3 class="font-jp text-lg font-black text-ink">相鐵FRESA INN 東京錦糸町</h3>
+        <p class="font-jp text-sm font-bold text-[#4B5563] mt-0.5">相鉄フレッサイン 東京錦糸町</p>
+        <p class="text-[11px] font-bold text-[#6B7280] mt-1">東京都墨田区江東橋2-18-7（入住前請核對訂房確認信）</p>
+        <div class="grid grid-cols-2 gap-2 mt-3">
+          <button onclick="copyText('相鉄フレッサイン 東京錦糸町', '已複製飯店日文店名！')" class="btn-pop bg-sunny text-ink text-xs font-black py-2 rounded-xl">📋 複製日文店名</button>
+          <button onclick="openModal('sosHotelModal')" class="btn-pop bg-lavender text-white text-xs font-black py-2 rounded-xl">🚕 超大字司機卡</button>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=%E7%9B%B8%E9%89%84%E3%83%95%E3%83%AC%E3%83%83%E3%82%B5%E3%82%A4%E3%83%B3%20%E6%9D%B1%E4%BA%AC%E9%8C%A6%E7%B3%B8%E7%94%BA" target="_blank" rel="noopener" class="btn-pop mt-2 block w-full text-center bg-skyPop text-ink text-xs font-black py-2 rounded-xl">🗺️ 開 Google 地圖</a>
+      </div>
+
+      <!-- 緊急聯絡小卡 -->
+      <div class="sticker-card-sm p-4 bg-[#FFF1F1]">
+        <div class="text-sm font-black mb-2">🚨 日本緊急聯絡小卡</div>
+        <div class="grid grid-cols-2 gap-3 mb-2">
+          <a href="tel:110" class="btn-pop bg-white rounded-xl p-2.5 text-center">
+            <div class="text-xs font-bold text-[#4B5563]">警察</div>
+            <div class="font-jp text-2xl font-black text-coral">110</div>
+          </a>
+          <a href="tel:119" class="btn-pop bg-white rounded-xl p-2.5 text-center">
+            <div class="text-xs font-bold text-[#4B5563]">火警 / 救護車</div>
+            <div class="font-jp text-2xl font-black text-skyPop">119</div>
+          </a>
+        </div>
+        <p class="text-[11px] font-bold text-[#4B5563] leading-relaxed">
+          📌 建議出發前將「台北駐日經濟文化代表處」緊急電話備註在手機記事本。
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. 日語分頁 -->
+    <section id="tab-jp" class="tab-panel hidden fade-in">
+      <div class="sticker-card p-4 mb-4">
+        <div class="washi washi-lav"></div>
+        <h2 class="font-jp text-lg font-black mb-1">💬 實用旅遊日語（16 句）</h2>
+        <p class="text-xs font-bold text-[#4B5563]">可點擊朗讀發音、複製，或放大出示給店員／司機看！</p>
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar mt-3 pb-1" id="jpFilterBar"></div>
+      </div>
+      <div id="jpList" class="space-y-3"></div>
+    </section>
+
+    <!-- 5. 工具分頁 -->
+    <section id="tab-tools" class="tab-panel hidden fade-in space-y-4">
+      <!-- 雙向匯率計算機 -->
+      <div class="sticker-card p-4">
+        <div class="washi washi-sunny"></div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h2 class="font-jp text-lg font-black">💴 雙向匯率計算機</h2>
+          <label class="flex items-center gap-1.5 cursor-pointer bg-sunny border-2 border-ink rounded-full px-2.5 py-1 text-[11px] font-black whitespace-nowrap">
+            <input type="checkbox" id="taxFreeToggle" class="accent-[#14B8A6]" onchange="onTaxToggle()" />
+            <span>免稅 -10%</span>
+          </label>
+        </div>
+        <div class="mb-3 flex items-center justify-between gap-2 bg-cream border-2 border-ink rounded-xl px-3 py-2">
+          <span class="text-xs font-bold">匯率設定（JPY → TWD）</span>
+          <input id="rateInput" type="number" step="0.001" value="0.21" class="w-24 text-right font-jp font-black text-sm border-2 border-ink rounded-lg px-2 py-1 bg-white focus:outline-none" oninput="onRateChange()" />
+        </div>
+        <div class="space-y-2">
+          <div>
+            <label class="text-xs font-black text-[#4B5563] block mb-1">日圓 JPY (¥)</label>
+            <input id="jpyInput" type="number" inputmode="decimal" placeholder="例如 5000" class="w-full font-jp text-xl font-black border-2 border-ink rounded-xl px-3 py-2 bg-paper focus:outline-none" oninput="convertFromJPY()" />
+          </div>
+          <div class="text-center text-sm font-black text-[#4B5563]">⇅</div>
+          <div>
+            <label class="text-xs font-black text-[#4B5563] block mb-1">新台幣 TWD (NT$)</label>
+            <input id="twdInput" type="number" inputmode="decimal" placeholder="自動換算" class="w-full font-jp text-xl font-black border-2 border-ink rounded-xl px-3 py-2 bg-paper focus:outline-none" oninput="convertFromTWD()" />
+          </div>
+        </div>
+        <div class="mt-3 flex flex-wrap gap-1.5">
+          <button onclick="setQuickJPY(500)" class="btn-pop bg-cream text-ink text-xs font-black px-2.5 py-1 rounded-full">¥500</button>
+          <button onclick="setQuickJPY(1000)" class="btn-pop bg-skyPop text-ink text-xs font-black px-2.5 py-1 rounded-full">¥1,000</button>
+          <button onclick="setQuickJPY(5000)" class="btn-pop bg-mint text-white text-xs font-black px-2.5 py-1 rounded-full">¥5,000</button>
+          <button onclick="setQuickJPY(10000)" class="btn-pop bg-lavender text-white text-xs font-black px-2.5 py-1 rounded-full">¥10,000</button>
+        </div>
+        <p class="mt-2.5 text-[11px] font-bold text-[#4B5563] leading-relaxed">
+          日本免稅常見門檻為單店同日未稅滿 ¥5,000，實際規定與適用商品請以現場公告為準。
+        </p>
+      </div>
+
+      <!-- 旅途記事本 -->
+      <div class="sticker-card p-4" id="memoSection">
+        <div class="washi washi-lav"></div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h2 class="font-jp text-lg font-black">📓 旅途記事本 / 戰利品清單</h2>
+          <span id="memoSavedBadge" class="pill-tag bg-mint text-white">已自動儲存</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5 mb-2.5">
+          <button onclick="insertMemoTemplate('Day 3 Cafe Yoridocoro 預約備忘：')" class="btn-pop bg-cream text-[11px] font-black px-2.5 py-1 rounded-full">＋ Day 3 預約備忘</button>
+          <button onclick="insertMemoTemplate('飯店房號／置物櫃：')" class="btn-pop bg-cream text-[11px] font-black px-2.5 py-1 rounded-full">＋ 房號 / 置物櫃</button>
+          <button onclick="insertMemoTemplate('戰利品／必買清單：')" class="btn-pop bg-cream text-[11px] font-black px-2.5 py-1 rounded-full">＋ 戰利品清單</button>
+        </div>
+        <textarea id="mainMemoInput" rows="7" placeholder="記錄預約連結、戰利品清單、房號與臨時想去的可愛小店..." class="w-full border-2 border-ink rounded-xl p-3 text-xs font-bold leading-relaxed bg-paper focus:outline-none" oninput="saveMainMemo()"></textarea>
+        <div class="flex justify-end mt-2">
+          <button onclick="copyAllMemo()" class="btn-pop bg-sunny text-ink text-xs font-black px-3 py-1.5 rounded-full">📋 複製全部筆記</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 可愛印章結尾卡 + 透明安全緩衝區 -->
+    <div class="mt-6 text-center">
+      <div class="inline-block bg-cream border-2 border-dashed border-ink rounded-full px-4 py-2 text-xs font-black text-ink shadow-[2px_2px_0_rgba(31,41,55,0.12)]">
+        ✨ 已滑到底部囉・祝旅途超開心 ✨
+      </div>
+    </div>
+    <div aria-hidden="true" style="height: 100px; width: 100%; background: transparent;"></div>
+  </main>
+
+  <!-- Toast（固定於頂部導覽列正下方） -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Modal: 🏠 回飯店急救卡（置中） -->
+  <div id="sosHotelModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('sosHotelModal')">
+    <div class="modal-card">
+      <div class="flex items-center justify-between mb-3">
+        <span class="pill-tag bg-coral text-white">🏠 回飯店急救卡</span>
+        <button onclick="closeModal('sosHotelModal')" class="btn-pop bg-cream w-8 h-8 rounded-full font-black">×</button>
+      </div>
+      <div class="bg-cream border-2 border-ink rounded-2xl p-4 text-center mb-3">
+        <div class="text-[11px] font-bold text-[#4B5563] mb-1">請直接出示給計程車司機看</div>
+        <div class="font-jp text-2xl font-black text-ink leading-snug">
+          相鉄フレッサイン<br/>東京錦糸町まで<br/>お願いします。
+        </div>
+        <div class="text-xs font-bold text-[#4B5563] mt-2">東京都墨田区江東橋2-18-7</div>
+      </div>
+      <div class="space-y-2">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=%E7%9B%B8%E9%89%84%E3%83%95%E3%83%AC%E3%83%83%E3%82%B5%E3%82%A4%E3%83%B3%20%E6%9D%B1%E4%BA%AC%E9%8C%A6%E7%B3%B8%E7%94%BA&travelmode=transit" target="_blank" rel="noopener" class="btn-pop block w-full text-center bg-mint text-white text-xs font-black py-2.5 rounded-xl">
+          🗺️ 一鍵導航回飯店
+        </a>
+        <button onclick="copyText('相鉄フレッサイン 東京錦糸町', '已複製日文飯店名！')" class="btn-pop w-full bg-sunny text-ink text-xs font-black py-2.5 rounded-xl">
+          📋 複製日文飯店名
+        </button>
+      </div>
+      <div class="mt-3 p-2.5 rounded-xl bg-paper border-2 border-ink/20 text-[11px] font-bold leading-relaxed">
+        <strong>⏰ 末班車小提醒：</strong>JR 總武線快速／各站停車與東京地鐵半藏門線皆有停靠錦糸町站，通常末班車約在午夜 12 點前，建議 23:00 前留意回程時刻。
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Visit Japan Web 教學（置中） -->
+  <div id="vjwModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('vjwModal')">
+    <div class="modal-card">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-jp text-lg font-black">📱 Visit Japan Web 簡易填寫教學</h3>
+        <button onclick="closeModal('vjwModal')" class="btn-pop bg-cream w-8 h-8 rounded-full font-black">×</button>
+      </div>
+      <ol class="space-y-2 text-xs font-bold leading-relaxed list-decimal pl-4 mb-4">
+        <li><span class="text-coral">註冊／登入帳號：</span>使用常用信箱建立帳號並登入官網。</li>
+        <li><span class="text-skyPop">登錄使用者資料：</span>填寫護照資訊（拍照辨識後請再次確認）。</li>
+        <li><span class="text-mint">新增入境預定：</span>填入抵達日期、班機號碼與飯店「相鉄フレッサイン 東京錦糸町」。</li>
+        <li><span class="text-lavender">截圖備份 QR Code：</span>完成海關／入境申報後先截圖存相簿，下機沒網路也能快速通關。</li>
+      </ol>
+      <a href="https://vjw-lp.digital.go.jp/" target="_blank" rel="noopener" class="btn-pop block w-full text-center bg-skyPop text-ink text-xs font-black py-2.5 rounded-xl mb-2">
+        🔗 前往 Visit Japan Web 官網
+      </a>
+      <button onclick="closeModal('vjwModal')" class="btn-pop w-full bg-sunny text-ink text-xs font-black py-2 rounded-xl">知道了！</button>
+    </div>
+  </div>
+
+  <!-- Modal: 日語大字展示卡（置中） -->
+  <div id="jpBigModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('jpBigModal')">
+    <div class="modal-card text-center">
+      <div class="flex justify-end mb-2">
+        <button onclick="closeModal('jpBigModal')" class="btn-pop bg-cream w-9 h-9 rounded-full font-black text-base">×</button>
+      </div>
+      <div id="jpBigText" class="font-jp text-3xl font-black text-ink leading-snug mb-3"></div>
+      <div id="jpBigKana" class="font-jp text-base font-bold text-coral mb-1"></div>
+      <div id="jpBigRomaji" class="text-xs font-bold text-[#6B7280] mb-3"></div>
+      <div id="jpBigZh" class="text-sm font-black text-ink bg-cream border-2 border-ink rounded-xl p-2 mb-4"></div>
+      <div class="flex gap-2 justify-center">
+        <button id="jpBigSpeakBtn" class="btn-pop bg-sunny px-4 py-2 rounded-full text-xs font-black">🔊 發音</button>
+        <button id="jpBigCopyBtn" class="btn-pop bg-mint text-white px-4 py-2 rounded-full text-xs font-black">📋 複製</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       Iframe 安全儲存（localStorage + 記憶體 fallback）
+    ===================================================================== */
+    const STORAGE_KEY = 'tokyo_2027_guide_v5';
+    let memoryFallback = {};
+
+    function loadState() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return memoryFallback;
+    }
+
+    function saveState() {
+      memoryFallback = JSON.parse(JSON.stringify(appState));
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    const DEFAULT_CHECKLIST = {
+      prep: [
+        { id: 'p1', text: '迪士尼門票', done: false },
+        { id: 'p2', text: 'Visit Japan', done: false, vjw: true },
+        { id: 'p3', text: '餐廳預訂', done: true },
+        { id: 'p4', text: 'esim', done: true },
+        { id: 'p5', text: '住宿確認 ✅', done: true },
+      ],
+      money: [
+        { id: 'm1', text: '日幣、台幣現金、信用卡', done: false },
+        { id: 'm2', text: '護照（超重要）、身分證、健保卡', done: false },
+      ],
+      elec: [
+        { id: 'e1', text: '耳機、相機、記憶卡', done: false },
+        { id: 'e2', text: '行動電源、充電線、手機充電器、相機充電器', done: false, badge: '行動電源務必隨身登機', badgeCls: 'bg-coral text-white' },
+      ],
+      cloth: [
+        { id: 'c1', text: '捲髮器', done: false },
+        { id: 'c2', text: '換洗衣物、內衣褲、襪子', done: false },
+      ],
+      personal: [
+        { id: 's1', text: '小剪刀（剪新衣服吊牌用）', done: false, badge: '務必放託運行李不可隨身！', badgeCls: 'bg-coral text-white' },
+        { id: 's2', text: '化妝品、卸妝、洗面乳、牙刷牙膏、防曬', done: false },
+        { id: 's3', text: '保濕保養品、隱形眼鏡、毛巾、雨傘', done: false },
+        { id: 's4', text: '夾鏈袋、牙線、護身符', done: false },
+      ],
+    };
+
+    const DEFAULT_PENDING = [
+      { id: 'pd1', zone: 'blue', title: '鎌倉招財貓', note: '可與 Day 3 鎌倉區順路搭配！', query: '鎌倉 招き猫', done: false, custom: false },
+      { id: 'pd2', zone: 'yellow', title: '小網神社（人形町・強運洗錢神社）', note: '日本橋／人形町區', query: '小網神社', done: false, custom: false },
+    ];
+
+    const saved = loadState();
+    const appState = {
+      activeTab: saved.activeTab || 'itinerary',
+      activeDay: saved.activeDay || 'd1',
+      routeAllExpanded: !!saved.routeAllExpanded,
+      routeChoices: saved.routeChoices || {},
+      routeOpen: saved.routeOpen || {},
+      highlightsAllExpanded: !!saved.highlightsAllExpanded,
+      showFoodRecs: typeof saved.showFoodRecs === 'boolean' ? saved.showFoodRecs : true,
+      spotOpen: saved.spotOpen || {},
+      yakinikuDone: typeof saved.yakinikuDone === 'boolean' ? saved.yakinikuDone : true,
+      d4DinnerDone: typeof saved.d4DinnerDone === 'boolean' ? saved.d4DinnerDone : false,
+      d4DinnerName: saved.d4DinnerName || '',
+      disneyNote: saved.disneyNote || '',
+      pendingItems: Array.isArray(saved.pendingItems) ? saved.pendingItems : JSON.parse(JSON.stringify(DEFAULT_PENDING)),
+      checklist: saved.checklist || JSON.parse(JSON.stringify(DEFAULT_CHECKLIST)),
+      rate: saved.rate || '0.21',
+      taxFree: !!saved.taxFree,
+      mainMemo: saved.mainMemo || '',
+    };
+
+    /* =====================================================================
+       共用工具
+    ===================================================================== */
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function dirUrl(origin, dest, mode = 'transit') {
+      return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(dest)}&travelmode=${mode}`;
+    }
+    function searchUrl(query) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function copyText(text, okMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(okMsg || '已複製！');
+      } catch (e) {
+        showToast('複製失敗，請手動選取文字');
+      }
+    }
+
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      saveState();
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.remove('hidden');
+      document.querySelectorAll('.top-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpToNotes() {
+      switchTab('tools');
+      setTimeout(() => {
+        const el = document.getElementById('memoSection');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast('已跳轉至旅途記事本 ✨');
+      }, 220);
+    }
+
+    /* =====================================================================
+       全行程「附近亮點」資料（每個景點 2～4 個精選子卡）
+    ===================================================================== */
+    const TAG_COLOR = {
+      '隱藏彩蛋': 'bg-sunny text-ink',
+      '出關即彩蛋': 'bg-sunny text-ink',
+      '可愛補貨': 'bg-pinkSoft text-ink',
+      '逛到失心瘋': 'bg-coral text-white',
+      '日劇級免費夜景': 'bg-skyPop text-ink',
+      '質感加映': 'bg-lavender text-white',
+      '免費晴空塔彩蛋': 'bg-skyPop text-ink',
+      '平價可愛挖寶': 'bg-mint text-white',
+      '深夜尋寶': 'bg-lavender text-white',
+      '溫暖宵夜儀式': 'bg-coral text-white',
+      '貼心設施': 'bg-mint text-white',
+      '動畫感滿分': 'bg-sunny text-ink',
+      '設計感散步': 'bg-skyPop text-ink',
+      '飯後彩蛋': 'bg-coral text-white',
+      '夢幻童話外觀': 'bg-pinkSoft text-ink',
+      '色彩爆棚天堂': 'bg-coral text-white',
+      '空中草皮咖啡': 'bg-mint text-white',
+      '文具控聖地': 'bg-sunny text-ink',
+      '巨萌街頭驚喜': 'bg-sunny text-ink',
+      '全日本最大': 'bg-pinkSoft text-ink',
+      '珠寶櫃級甜點': 'bg-coral text-white',
+      '三麗鷗補貨': 'bg-pinkSoft text-ink',
+      '神級驚喜！必收': 'bg-coral text-white',
+      '文青木屋聚落': 'bg-mint text-white',
+      '昭和復古聖代': 'bg-lavender text-white',
+      '私房絕景': 'bg-skyPop text-ink',
+      '日劇療癒小站': 'bg-coral text-white',
+      '尋找幸福小彩蛋': 'bg-sunny text-ink',
+      '海邊電影步道': 'bg-skyPop text-ink',
+      '超驚喜彩蛋體驗！': 'bg-coral text-white',
+      '海邊可愛散策': 'bg-lavender text-white',
+      '夢幻童話同框': 'bg-skyPop text-ink',
+      '可愛彩蛋': 'bg-sunny text-ink',
+      '寶石藍泉池': 'bg-skyPop text-ink',
+      '暖手超萌小吃': 'bg-coral text-white',
+      '冰鎮互動彩蛋': 'bg-mint text-white',
+      '必逛白色木屋村': 'bg-pinkSoft text-ink',
+      '必拍造型甜筒': 'bg-skyPop text-ink',
+      '季節提醒': 'bg-sunny text-ink',
+      '快速挖寶限定品': 'bg-coral text-white',
+      '電影海報視角': 'bg-skyPop text-ink',
+      '轉角小驚喜': 'bg-sunny text-ink',
+      '人生必看大景': 'bg-coral text-white',
+      '限定紀念御守': 'bg-pinkSoft text-ink',
+      '下午微光彩蛋': 'bg-sunny text-ink',
+      '暖心拉麵選擇': 'bg-coral text-white',
+      '夢幻甜點句點': 'bg-pinkSoft text-ink',
+      '飯後散步浪漫': 'bg-lavender text-white',
+      '超驚喜隱藏版！': 'bg-coral text-white',
+      '整天被祝福彩蛋': 'bg-sunny text-ink',
+      '拍到停不下來': 'bg-pinkSoft text-ink',
+      '童話閃閃瞬間': 'bg-skyPop text-ink',
+      '零錢歸零樂趣': 'bg-sunny text-ink',
+      '免稅必盯清單': 'bg-mint text-white',
+      '最後一杯溫暖': 'bg-coral text-white',
+      '萌度爆表必備': 'bg-pinkSoft text-ink',
+      '鐵盒美到捨不得丟': 'bg-coral text-white',
+      '溫柔兔兔伴手禮': 'bg-sunny text-ink',
+      '超討喜貓頭鷹御守': 'bg-sunny text-ink',
+      '昭和散步吃透透': 'bg-coral text-white',
+    };
+
+    const NEARBY_HIGHLIGHTS = {
+      'd1_flight': [
+        { tag: '出關即彩蛋', title: '成田機場 T2 4F 扭蛋大牆', body: '出關後先別急著衝地下搭車，4 樓購物區聚集整排扭蛋機，第一秒就能把手上的日幣零錢破開、扭個東京限定或超萌角色小吊飾當見面禮！', query: '成田空港 第2ターミナル 4F' },
+        { tag: '可愛補貨', title: 'Pokémon Store 成田機場店（T2 4F）', body: '有機會遇到穿著制服造型的限定皮卡丘玩偶（架上依現場庫存為準），拍照與買吊飾超有出發儀式感。', query: 'ポケモンストア 成田空港店' },
+      ],
+      'd1_sushi': [
+        { tag: '逛到失心瘋', title: '東京動漫人物街（東京站八重洲地下街）', body: '整排官方旗艦店集合！吉伊卡哇 Land、miffy style、拉拉熊、角落小夥伴、吉卜力橡子共和國、三麗鷗一次逛齊，晚上來逛人潮往往比白天更舒服。', query: '東京キャラクターストリート' },
+        { tag: '日劇級免費夜景', title: 'KITTE 丸之內 6F 屋上庭園「KITTEガーデン」', body: '若選擇 KITTE 分店，吃完搭電梯直上 6 樓，可以零距離俯瞰點燈後的東京車站紅磚建築與新幹線進出站，氣氛超夢幻且免費開放（開放時間依現場為準）。', query: 'KITTEガーデン' },
+        { tag: '質感加映', title: '伊東屋 G.Itoya（銀座） / 博品館 TOY PARK（新橋）', body: '若選銀座／新橋分店，伊東屋有整面水耕溫室與質感可愛明信片牆；博品館則有整整多層樓玩偶玩具寶庫（營業至晚間，建議出發前確認 Google Maps 閉館時間）。', query: '銀座 伊東屋' },
+      ],
+      'd1_donki': [
+        { tag: '免費晴空塔彩蛋', title: '錦糸公園夜景視角', body: '走出 JR 錦糸町北口往錦糸公園散步 2 分鐘，抬頭就能無遮蔽看見夜間點燈的東京晴空塔！幾乎沒有觀光客擠著搶拍，非常適合第一晚牽手吹風散步。', query: '錦糸公園' },
+        { tag: '平價可愛挖寶', title: 'ARCAKIT 錦糸町（DAISO 旗艦層／THREEPPY）', body: '北口正對面的大型商場（留意營業至晚間），莫蘭迪色生活可愛小物、收納包、旅行瓶罐款式超級齊全。', query: 'アルカキット錦糸町 THREEPPY' },
+        { tag: '深夜尋寶', title: '唐吉訶德限定美妝與角色聯名區', body: '留意三麗鷗／角色包裝的護唇膏、面膜、入浴球與冬季限定巧克力零食，第一晚補齊就不用扛整路。', query: 'ドン・キホーテ 錦糸町' },
+      ],
+      'd1_hotel': [
+        { tag: '溫暖宵夜儀式', title: '轉角超商冬季限定甜點＋販賣機熱飲', body: '睡前順路買一顆草莓季布丁或熱騰騰的罐裝玉米濃湯，吹著暖氣開箱第一天戰利品幸福感直接拉滿。', query: '錦糸町駅 南口 コンビニ' },
+        { tag: '貼心設施', title: '飯店備品吧彩蛋', body: '一樓通常備有免費自取備品（如泡澡入浴劑、保養試用品等，品項以現場供應為準），記得先拿去洗個舒服熱水澡！', query: '相鉄フレッサイン 東京錦糸町' },
+      ],
+      'd2_yakiniku': [
+        { tag: '動畫感滿分', title: '都電荒川線（東京櫻花電車）復古路面電車', body: '走出大塚站南口 1 分鐘就是東京少見的單節路面電車！繽紛彩繪電車直接從馬路中間「叮噹」開過去，隨手拍都像日本電影劇照。', query: '大塚駅前停留場' },
+        { tag: '設計感散步', title: 'OMO5 東京大塚（星野集團）', body: '就在南口旁，一樓 OMO Cafe 空間亮眼溫暖，還能順手瀏覽可愛的大塚復古街區散步地圖。', query: 'OMO5東京大塚' },
+        { tag: '飯後彩蛋', title: '大塚復古街角小店', body: '周邊有超人氣爆餡飯糰「ぼんご」（通常需排隊，路過可瞄一眼）以及充滿下町人情味的和菓子舖。', query: 'おにぎり ぼんご 大塚' },
+      ],
+      'd2_shibuya': [
+        { tag: '夢幻童話外觀', title: '澀谷 Disney Store（公園通城堡店）', body: '一整棟粉彩歐風城堡外觀，裡頭連旋轉樓梯和牆面都藏著公主剪影與米奇彩蛋，就算不買東西走進去也像闖進繪本裡！', query: 'ディズニーストア 渋谷公園通り店' },
+        { tag: '色彩爆棚天堂', title: '澀谷 PARCO 6F（CYBERSPACE SHIBUYA）', body: '從宮下公園散步約 5–7 分鐘，整層集結 Pokémon Center Shibuya（超帥等身大超夢裝置）、Nintendo TOKYO、JUMP SHOP、Capcom Store，完全是驚喜炸裂區。', query: '渋谷PARCO 6F' },
+        { tag: '空中草皮咖啡', title: '宮下公園頂樓屋頂草皮＆白色透明 Starbucks', body: '搭電梯上頂樓曬冬日太陽、喝杯熱飲看澀谷鐵道全景，旁邊還有超上相的復古品牌快閃與夾娃娃區。', query: 'MIYASHITA PARK 屋上' },
+        { tag: '文具控聖地', title: '澀谷 LOFT（全館多樓層）', body: '手帳貼紙、可愛公仔扭蛋、日系造型香氛應有盡有，非常容易挖到只有日本才看得到的小物。', query: '渋谷ロフト' },
+      ],
+      'd2_shinjuku': [
+        { tag: '巨萌街頭驚喜', title: '新宿東口 3D 巨型三花貓（CROSS SHINJUKU VISION）', body: '走出新宿東口抬頭看弧形大螢幕，一隻立體橘白大貓貓會探頭喵喵叫、打呵欠睡覺，傍晚天色轉暗後去拍立體感驚人，看到一定會忍不住「哇！」一聲！', query: 'クロス新宿ビジョン' },
+        { tag: '全日本最大', title: 'Disney Flagship Tokyo（新宿東口旗艦店）', body: '距離 LUMINE EST／伊勢丹步行僅 3–5 分鐘，三層樓華麗夢幻空間，限定玩偶與季節周邊比一般門市豐富超多。', query: 'ディズニーフラッグシップ東京' },
+        { tag: '珠寶櫃級甜點', title: '伊勢丹本館 B1 地下甜點層（Depachika）', body: '買完必吃的 noix de beurre 費南雪先別急著走，整層都是美到像珠寶的鐵盒餅乾、貓咪/小熊巧克力與草莓季節和菓子，逛一圈眼睛都會發亮！', query: '伊勢丹新宿店 B1' },
+        { tag: '三麗鷗補貨', title: 'Sanrio 新宿店', body: '除了 KIDDYLAND 外，時間充裕也能順路看看三麗鷗專賣店，常有超齊全吊飾與卡套。', query: 'Sanrio 新宿店' },
+      ],
+      'd2_shimokita': [
+        { tag: '神級驚喜！必收', title: '白髭のシュークリーム工房（官方授權龍貓泡芙）', body: '從下北澤往世田谷代田方向散步約 10 分鐘（途中正好經過超美木屋聚落 BONUS TRACK！）。圓滾滾的「龍貓臉型泡芙」頭上戴著季節小葉子／小花，端上桌真的會融化到尖叫！提醒：傍晚容易完售，建議確認當日營業與庫存，或優先預留/改行程中段去。', query: '白髭のシュークリーム工房 代田店' },
+        { tag: '文青木屋聚落', title: 'BONUS TRACK & Reload', body: '兩處白色/木質調設計聚落超像東京版松菸＋京都小巷，獨立書店、手沖咖啡、設計選物與手作雜貨非常好拍，牽手慢走超有氣氛。', query: 'BONUS TRACK 下北沢' },
+        { tag: '昭和復古聖代', title: '喫茶ネグラ（或其他復古喫茶店）', body: '逛完古著與 Village Vanguard 走累了，點一杯繽紛漸層冰淇淋蘇打或懷舊水果聖代，復古玻璃杯搭燈光拍照可愛爆表！', query: '喫茶ネグラ 下北沢' },
+      ],
+      'd3_cafe': [
+        { tag: '私房絕景', title: '稻村崎海濱公園（步行 3–5 分）', body: '多數遊客只擠在鎌倉高校前平交道，其實這裡寬敞又浪漫，晴天能一次看見「湘南藍海 × 江之島 × 遠方白色富士山頭」三層大景，冬天空氣透徹拍起來像明信片！', query: '稲村ヶ崎公園' },
+        { tag: '日劇療癒小站', title: '極樂寺站（步行約 10 分或江之電 1 站）', body: '超迷你復古紅色圓郵筒＋木造車站，是日劇《倒數第二次戀愛》經典場景，安靜可愛得像時間暫停。', query: '極楽寺駅' },
+        { tag: '尋找幸福小彩蛋', title: '長谷寺「和み地蔵」微笑小地藏（江之電長谷站）', body: '若有多餘時間往回一站到長谷，寺廟庭園藏著 3 處超級圓潤療癒的笑臉小地藏，像玩尋寶遊戲一樣全部找齊超有成就感！', query: '長谷寺 和み地蔵' },
+      ],
+      'd3_edw': [
+        { tag: '海邊電影步道', title: '七里濱海岸線', body: '吃完雲朵般蓬鬆的蛋包飯漢堡排，直接過馬路就是遼闊的太平洋海岸線！冬天晴空下的藍海＋遠眺江之島與富士山，隨手按快門都像海報。', query: '七里ヶ浜海岸' },
+        { tag: '超驚喜彩蛋體驗！', title: '湘南單軌電車（倒掛式空中電車）', body: '傍晚若順路玩江之島，回程超級推薦從「湘南江之島站」改搭「湘南單軌電車」回大船站！整節車廂倒吊在軌道底下像小型雲霄飛車一樣飛過住宅區上空，第一次搭絕對驚呼好玩！', query: '湘南江の島駅' },
+        { tag: '海邊可愛散策', title: '江之島弁財天仲見世通＆冬季點燈', body: '江之島老街有現壓整隻脆餅「あさひ本店章魚仙貝」與海系可愛和菓子；每年冬天島上常有知名的冬季點燈季「湘南の宝石」（出發前可確認當年舉辦期間，傍晚亮燈後整座展望燈塔閃閃發亮美到說不出話！）。', query: '江の島 弁財天仲見世通り' },
+      ],
+      'd4_yamanaka': [
+        { tag: '夢幻童話同框', title: '平野之濱／白鳥濱白天鵝群', body: '山中湖最療癒的奇景就是超親人的野生白天鵝會優雅游到岸邊！蹲下來能拍出「優雅白天鵝 × 白色雪冠富士山」的絕美畫面（請遵守現場規範不隨意投餵人類食物）。', query: '山中湖 白鳥浜' },
+        { tag: '可愛彩蛋', title: 'KABA 河馬水陸兩用巴士', body: '偶爾會撞見超萌的彩色河馬造型大巴士直接「撲通」開進湖裡濺起水花，碰到了記得狂按快門！', query: '山中湖 KABA' },
+      ],
+      'd4_oshino': [
+        { tag: '寶石藍泉池', title: '湧池・鏡池清澈倒影', body: '泉水透明到像液態藍寶石，魚群看起來像飄在空中一樣！挑個無風角落蹲著找找「富士山倒影（逆富士）」。', query: '忍野八海 湧池' },
+        { tag: '暖手超萌小吃', title: '現烤綠色艾草草餅（よもぎ餅）＆ 富士山造型霜淇淋/仙貝', body: '外酥內軟又燙口的草餅超適合冬天握在手裡取暖邊走邊吃。', query: '忍野八海' },
+        { tag: '冰鎮互動彩蛋', title: '富士山雪融神水試飲＆冰水體驗池', body: '帶著空水瓶裝一口天然清甜雪融水；旁邊還有一個可以「伸手浸泡感受極冰湧泉」的趣味水池，冷冷的天試個 3 秒絕對尖叫笑到不行！', query: '忍野八海 中池' },
+      ],
+      'd4_oishi': [
+        { tag: '必逛白色木屋村', title: '富士大石ハナテラス（花露台）', body: '就在公園旁步行 1 分鐘！一整排純白洋風小屋藏著可愛富士山陶器、山梨水果果醬、精緻飾品與甜品店「葡萄屋 kofu」，質感可愛到捨不得出來。', query: '富士大石ハナテラス' },
+        { tag: '必拍造型甜筒', title: '富士山藍色霜淇淋／巨峰葡萄霜淇淋', body: '在大石公園自然生活館買一支藍白雙色或山梨葡萄霜淇淋，舉高跟背後大富士山合照，超級可愛！', query: '河口湖自然生活館' },
+        { tag: '季節提醒', title: '冬季專屬澄澈藍空', body: '1 月雖然沒有紫紅色薰衣草，但富士山積雪最完美、天空最透亮，沿著公園木框拍照點留下一張雙人合照吧。', query: '河口湖 大石公園' },
+      ],
+      'd4_lawson': [
+        { tag: '快速挖寶限定品', title: '衝進去買山梨限定伴手禮＋暖手炸雞君', body: '拍完富士山×Lawson 看板合照（請務必遵守現場安全圍欄與交通指揮），趁最後 5 分鐘衝進去買熱騰騰的炸雞君（からあげクン）、富士山包裝礦泉水或地區限定點心帶上車吃，溫暖又有成就感！', query: 'ローソン 河口湖駅前店' },
+      ],
+      'd4_hikawa': [
+        { tag: '電影海報視角', title: '天梯小鎮膠片構圖', body: '筆直懷舊商店街盡頭矗立著壓迫感爆棚的巨大富士山，站在合法的人行道安全位置用手機 2x～3x 變焦壓縮背景拍，整張像新海誠動畫海報一樣震撼！（嚴禁站上車道中央拍照）。', query: '日川時計店' },
+        { tag: '轉角小驚喜', title: '復古昭和街景', body: '留意兩旁低矮老宅與可愛手繪小店招，轉頭拍側面散步背影其實比正中間排隊更好看！', query: '本町通り 富士吉田' },
+      ],
+      'd4_arakura': [
+        { tag: '人生必看大景', title: '398 階頂端觀景台', body: '朱紅五重塔（忠靈塔）× 富士吉田城市全景 × 巨大雪冠富士山三者完美同框，親眼看到真的會感動到忘記剛剛爬樓梯很喘！（怕階梯也可以走旁邊的平緩斜坡道，穿好走的防滑保暖鞋）。', query: '新倉山浅間公園 忠霊塔' },
+        { tag: '限定紀念御守', title: '新倉富士淺間神社（半山腰）', body: '這裡的朱紅鳥居超莊嚴可愛，推薦順道求一個精緻的富士山刺繡御守或立體木繪馬留念！', query: '新倉富士浅間神社' },
+        { tag: '下午微光彩蛋', title: '15:00–16:00 的暖金色側光', body: '這時候富士山剛好有機會映上淡淡的奶油粉金陽光，整片山景溫柔到不可思議。', query: '新倉山浅間公園' },
+      ],
+      'd4_shinjuku': [
+        { tag: '暖心拉麵選擇', title: 'AFURI 柚子鹽拉麵', body: '清爽柑橘香氣配金黃湯頭，冷冰冰的冬天晚上喝一口超舒服（新宿周邊商場有分店，可點地圖查離當下最近門市）。', query: 'AFURI 新宿' },
+        { tag: '夢幻甜點句點', title: 'HARBS 水果千層蛋糕（新宿 LUMINE EST 等處）', body: '滿滿新鮮草莓／水果與輕盈鮮奶油，買一塊當今日大功告成的慶祝甜點超幸福！', query: 'HARBS ルミネエスト新宿' },
+        { tag: '飯後散步浪漫', title: '新宿南口 Terrace City 冬季步道燈飾', body: '若是 1 月中旬點燈仍持續中，吃飽散步過去牽手走一圈，暖黃燈海超有日劇感（出發前可確認當年點燈期間）。', query: '新宿サザンテラス' },
+      ],
+      'd5_disney': [
+        { tag: '超驚喜隱藏版！', title: '園區郵筒寄出「迪士尼限定紀念郵戳明信片」', body: '園內買張可愛明信片（先確認園外超商或園區內詢問郵票購買處），投進園內復古郵筒，迪士尼會幫你蓋上專屬園區紀念郵戳寄回台灣！兩週後回到台灣打開信箱那一刻真的會感動哭。', query: '東京ディズニーランド メールボックス' },
+        { tag: '整天被祝福彩蛋', title: '免費領取慶祝／初次來訪手繪貼紙（Celebration Sticker）', body: '遇見有貼紙的演藝人員（Cast Member），大方說聲「First visit! / 記念日です！」他們會現場手繪可愛姓名貼紙，貼在胸口一整天工作人員都會笑咪咪對你揮手喊恭喜！', query: '東京ディズニーランド ワールドバザール' },
+        { tag: '拍到停不下來', title: '卡通城（Toontown）機關彩蛋牆＋杯麵歡樂之旅', body: '卡通城裡很多門把、信箱與木箱真的可以拉開互動，拍照搞怪超可愛；晚上玩「杯麵歡樂之旅」配洗腦音樂與霓虹燈光，開心程度破表！', query: 'トゥーンタウン 東京ディズニーランド' },
+        { tag: '童話閃閃瞬間', title: '仙履奇緣城堡玻璃工坊＋晚間城堡投影/電子大遊行', body: '城堡旁有夢幻水晶玻璃工藝店可以欣賞精緻玻璃鞋與迷你玻璃城堡；別忘記一入園立刻打開 Tokyo Disney Resort App 查「Reach for the Stars」城堡投影／夜間遊行時刻，提前買好熱濃湯或可愛米奇造型爆米花桶暖手卡位。', query: 'ガラスの靴 東京ディズニーランド' },
+      ],
+      'd6_airport': [
+        { tag: '零錢歸零樂趣', title: '成田 T2 4F 最後一波扭蛋＋寶可夢中心', body: '趁報到前後把身上剩餘的零錢全部換成紀念小吊飾，一人扭一顆拆開比誰手氣最好，回程心情超圓滿！', query: 'ポケモンストア 成田空港店' },
+        { tag: '免稅必盯清單', title: '4F 伴手禮區與出境後免稅店', body: '鎖定東京芭娜娜限定包裝、NY Perfect Cheese、Royce 生巧克力、LeTAO、Press Butter Sand、白色戀人等經典人氣禮盒（冰品／需冷藏商品記得確認加購保冷袋）。', query: '成田空港 第2ターミナル 免税店' },
+        { tag: '最後一杯溫暖', title: '登機口販賣機熱奶茶／玉米濃湯＋行前遺漏檢查', body: '退房前最後檢查充電器、捲髮器、護照與冰箱裡沒喝完的飲料；過海關後在候機室喝最後一口熱呼呼的日本罐裝奶茶，為 6 天畫下超完美句點！', query: '成田空港 第2ターミナル' },
+      ],
+      'pd1': [
+        { tag: '萌度爆表必備', title: '鎌倉「もぐもぐ本舗（吉伊卡哇吃吃本舖）」或小町通貓咪雜貨', body: '小町通周邊藏了許多超萌招財貓與貓咪陶瓷飾品店；喜歡可愛 IP 的話非常推薦順路逛吉伊卡哇吃吃本舖（留意假日人潮與官方入場規定／整理券，出發前建議確認官方公告）。', query: 'ちいかわもぐもぐ本舗 鎌倉' },
+        { tag: '鐵盒美到捨不得丟', title: '鎌倉紅谷「クルミッ子（松鼠核桃焦糖塔）」', body: '紅底小白松鼠鐵盒簡直是可愛伴手禮界天花板，裡頭焦糖核桃塔也好吃到驚人！', query: '鎌倉紅谷 八幡宮前本店' },
+        { tag: '溫柔兔兔伴手禮', title: '鎌倉半月', body: '經典圓形薄脆法蘭酥餅印有可愛手繪小兔子包裝，長輩朋友收到都會超喜歡。', query: '鎌倉五郎本店 小町通り' },
+      ],
+      'pd2': [
+        { tag: '超討喜貓頭鷹御守', title: '木雕貓頭鷹（みみずく御守）＆洗錢弁財天儀式感', body: '除了強運龍柱與「洗錢池」（記得自備小鈔或硬幣放進小竹籃洗一洗，擦乾當作幸運錢母！），神社裡可愛又精緻的貓頭鷹御守和抽到附帶可愛金色小財運飾品的籤詩超受歡迎！', query: '小網神社' },
+        { tag: '昭和散步吃透透', title: '甘酒橫丁散步美食（步行約 3 分鐘）', body: '參拜完順路去買「柳屋」薄脆爆餡現烤鯛魚燒、「重盛永信堂」可愛迷你人形燒，再配一杯「森乃園」香濃焙茶霜淇淋或熱焙茶，暖胃又道地！', query: '甘酒横丁' },
+      ],
+    };
+
+    function renderNearbyHighlights(spotKey) {
+      const list = NEARBY_HIGHLIGHTS[spotKey];
+      if (!list || !list.length) return '';
+      const isOpen = appState.highlightsAllExpanded || !!appState.spotOpen[spotKey];
+      if (!isOpen) return '';
+      return `
+        <div class="highlight-panel space-y-2" onclick="event.stopPropagation()">
+          ${list.map(h => {
+            const cls = TAG_COLOR[h.tag] || 'bg-sunny text-ink';
+            return `
+              <div class="highlight-subcard">
+                <div class="flex items-start justify-between gap-2 mb-1">
+                  <span class="pill-tag ${cls} text-[10px]">${escapeHtml(h.tag)}</span>
+                  <a href="${searchUrl(h.query)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="btn-pop shrink-0 bg-cream text-ink text-[10px] font-black px-2 py-0.5 rounded-full">
+                    📍 點地圖
+                  </a>
+                </div>
+                <div class="font-jp font-black text-[12.5px] text-ink leading-snug mb-0.5">${escapeHtml(h.title)}</div>
+                <p class="text-[11px] font-bold text-[#374151] leading-relaxed">${escapeHtml(h.body)}</p>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function highlightPill(spotKey) {
+      if (!NEARBY_HIGHLIGHTS[spotKey]) return '';
+      const isOpen = appState.highlightsAllExpanded || !!appState.spotOpen[spotKey];
+      return `
+        <div class="mt-2.5 flex items-center justify-start">
+          <span class="inline-flex items-center gap-1 text-[10.5px] font-black px-2.5 py-0.5 rounded-full border-2 border-ink ${isOpen ? 'bg-sunny text-ink' : 'bg-cream text-ink'}">
+            ${isOpen ? '收合亮點 ▴' : '✨ 附近亮點 ▾'}
+          </span>
+        </div>
+      `;
+    }
+
+    function toggleSpot(spotKey) {
+      if (appState.highlightsAllExpanded) {
+        appState.highlightsAllExpanded = false;
+        updateToggleAllButtons();
+      }
+      appState.spotOpen[spotKey] = !appState.spotOpen[spotKey];
+      saveState();
+      renderDayContent();
+    }
+
+    function toggleAllHighlights() {
+      appState.highlightsAllExpanded = !appState.highlightsAllExpanded;
+      saveState();
+      updateToggleAllButtons();
+      renderDayContent();
+    }
+
+    function toggleFoodRecs() {
+      appState.showFoodRecs = !appState.showFoodRecs;
+      saveState();
+      updateToggleAllButtons();
+      renderDayContent();
+      showToast(appState.showFoodRecs ? '已顯示 🔥 話題美食補齊卡片' : '已隱藏補齊餐食卡片');
+    }
+
+    function toggleAllRoutes() {
+      appState.routeAllExpanded = !appState.routeAllExpanded;
+      saveState();
+      updateToggleAllButtons();
+      renderDayContent();
+    }
+
+    function updateToggleAllButtons() {
+      const rBtn = document.getElementById('toggleAllRoutesBtn');
+      const rLbl = document.getElementById('toggleAllRoutesLabel');
+      const hBtn = document.getElementById('toggleAllHighlightsBtn');
+      const hLbl = document.getElementById('toggleAllHighlightsLabel');
+      const fBtn = document.getElementById('toggleFoodBtn');
+      const fLbl = document.getElementById('toggleFoodLabel');
+      if (rBtn && rLbl) {
+        rBtn.className = appState.routeAllExpanded
+          ? 'btn-pop bg-mint text-white text-[10.5px] font-black py-1.5 px-1.5 rounded-full flex items-center justify-center gap-0.5 whitespace-nowrap'
+          : 'btn-pop bg-white text-ink text-[10.5px] font-black py-1.5 px-1.5 rounded-full flex items-center justify-center gap-0.5 whitespace-nowrap';
+        rLbl.textContent = appState.routeAllExpanded ? '收合路線' : '全展開路線';
+      }
+      if (hBtn && hLbl) {
+        hBtn.className = appState.highlightsAllExpanded
+          ? 'btn-pop bg-sunny text-ink text-[10.5px] font-black py-1.5 px-1.5 rounded-full flex items-center justify-center gap-0.5 whitespace-nowrap'
+          : 'btn-pop bg-cream text-ink text-[10.5px] font-black py-1.5 px-1.5 rounded-full flex items-center justify-center gap-0.5 whitespace-nowrap';
+        hLbl.textContent = appState.highlightsAllExpanded ? '收合亮點' : '附近亮點全開';
+      }
+      if (fBtn && fLbl) {
+        fBtn.className = appState.showFoodRecs
+          ? 'btn-pop bg-coral text-white text-[10.5px] font-black py-1.5 px-1.5 rounded-full flex items-center justify-center gap-0.5 whitespace-nowrap'
+          : 'btn-pop bg-white text-ink text-[10.5px] font-black py-1.5 px-1.5 rounded-full flex items-center justify-center gap-0.5 whitespace-nowrap';
+        fLbl.textContent = appState.showFoodRecs ? '餐食推薦總覽' : '顯示補齊餐食';
+      }
+    }
+
+    function renderFoodCard(title, periodTag, warnNote, items) {
+      if (!appState.showFoodRecs) return '';
+      return `
+        <div class="food-card p-3.5 my-2.5 fade-in">
+          <div class="washi washi-coral"></div>
+          <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+            <span class="pill-tag bg-coral text-white">🔥 話題美食補齊</span>
+            <span class="pill-tag bg-white text-ink">${escapeHtml(periodTag)}</span>
+          </div>
+          <h3 class="font-jp text-[13.5px] font-black text-ink leading-snug mb-2">${escapeHtml(title)}</h3>
+          ${warnNote ? `<div class="mb-2 p-2 rounded-xl bg-sunny/90 border-2 border-ink text-[11px] font-bold leading-relaxed text-ink">${warnNote}</div>` : ''}
+          <div class="space-y-2">
+            ${items.map(it => `
+              <div class="food-item-box">
+                <div class="flex items-start justify-between gap-2 mb-1">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap mb-0.5">
+                      <span class="font-jp font-black text-[13px] text-ink">${escapeHtml(it.name)}</span>
+                      ${it.hot ? `<span class="text-[9.5px] font-black px-1.5 py-0.5 rounded-full bg-pinkSoft border border-ink text-ink">${escapeHtml(it.hot)}</span>` : ''}
+                    </div>
+                    ${it.meta ? `<div class="text-[10.5px] font-bold text-[#4B5563] leading-snug">${escapeHtml(it.meta)}</div>` : ''}
+                  </div>
+                  ${it.query ? `<a href="${searchUrl(it.query)}" target="_blank" rel="noopener" class="btn-pop shrink-0 bg-cream text-ink text-[10px] font-black px-2 py-1 rounded-full">🗺️ 地圖</a>` : ''}
+                </div>
+                <p class="text-[11px] font-bold text-[#374151] leading-relaxed mt-1">${escapeHtml(it.desc)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleRouteOpen(id) {
+      if (appState.routeAllExpanded) {
+        appState.routeAllExpanded = false;
+        updateToggleAllButtons();
+      }
+      appState.routeOpen[id] = !appState.routeOpen[id];
+      saveState();
+      renderDayContent();
+    }
+    function setRouteChoice(id, choice) {
+      appState.routeChoices[id] = choice;
+      appState.routeOpen[id] = true;
+      saveState();
+      renderDayContent();
+    }
+
+    /* =====================================================================
+       點對點無腦交通資料（22 段雙方案）與 renderRouteCard 渲染函式
+    ===================================================================== */
+    const ROUTES_DATA = {
+      '1A': {
+        from: '成田機場 T2',
+        to: '根室花丸（錦糸町 TERMINA）',
+        a: {
+          label: '推薦｜JR 直達',
+          badge: 'JR 總武線快速',
+          time: '約 55 分',
+          desc: '出關搭手扶梯到 B1「JR 東日本」，直接搭「總武線快速（免轉車）」直達錦糸町站！刷 Suica 就能進站，走出改札口旁就是 TERMINA 商場。',
+          dirOrigin: '成田空港第2ビル駅',
+          dirDest: '錦糸町駅',
+          mode: 'transit'
+        },
+        b: {
+          label: '備案｜京成轉半藏門',
+          badge: 'Access 特急',
+          time: '約 60-65 分',
+          desc: '搭「京成 Access 特急（往羽田／西馬込）」到押上站，再轉東京地鐵半藏門線 1 站就到錦糸町（避開 JR 尖峰班次空窗）。',
+          dirOrigin: '成田空港第2ビル駅',
+          dirDest: '錦糸町駅',
+          mode: 'transit'
+        }
+      },
+      '1B': {
+        from: '根室花丸 TERMINA',
+        to: '錦糸町唐吉訶德北口店',
+        a: {
+          label: '推薦｜散步',
+          badge: '純步行',
+          time: '步行 3-5 分',
+          desc: '穿過 JR 錦糸町站一樓南北自由通路走到「北口」，左前方步行 2 分鐘就會看到超顯眼的唐吉訶德看板。',
+          dirOrigin: '錦糸町 テルミナ',
+          dirDest: 'ドン・キホーテ 錦糸町北口店',
+          mode: 'walking'
+        },
+        b: {
+          label: '備案｜下雨躲騎樓',
+          badge: '遮蔽步程',
+          time: '步行 5 分',
+          desc: '從 TERMINA 室內連通道先穿過車站大廳往北口出站，沿著商場外緣遮雨棚走，能少淋很多雨！',
+          dirOrigin: '錦糸町駅',
+          dirDest: 'ドン・キホーテ 錦糸町北口店',
+          mode: 'walking'
+        }
+      },
+      '1C': {
+        from: '唐吉訶德北口店',
+        to: '相鐵FRESA INN 東京錦糸町',
+        a: {
+          label: '推薦｜散步',
+          badge: '純步行',
+          time: '步行 6-8 分',
+          desc: '走回錦糸町站「南口」出站直走過大馬路，沿途有超商與亮堂店面，約 6～8 分鐘即達飯店。',
+          dirOrigin: 'ドン・キホーテ 錦糸町北口店',
+          dirDest: '相鉄フレッサイン 東京錦糸町',
+          mode: 'walking'
+        },
+        b: {
+          label: '備案｜提太重叫車',
+          badge: '計程車 / GO',
+          time: '車程 3-5 分',
+          desc: '第一晚戰利品買太重就直接搭計程車吧！起步價左右直接送到飯店門口，點下方按鈕就能出示日文給司機。',
+          dirOrigin: 'ドン・キホーテ 錦糸町北口店',
+          dirDest: '相鉄フレッサイン 東京錦糸町',
+          mode: 'driving',
+          driverText: '相鉄フレッサイン 東京錦糸町までお願いします。'
+        }
+      },
+      '2A': {
+        from: '錦糸町飯店',
+        to: '燒肉 Aburu。大塚店',
+        a: {
+          label: '推薦｜JR 轉 1 次',
+          badge: '總武線→山手線',
+          time: '約 28-32 分',
+          desc: '錦糸町搭 JR 總武線（各站停車）到秋葉原，轉 JR 山手線（外回／往池袋方向）到「大塚站」南口步行約 3 分鐘。',
+          dirOrigin: '相鉄フレッサイン 東京錦糸町',
+          dirDest: '焼肉 Aburu 大塚',
+          mode: 'transit'
+        },
+        b: {
+          label: '備案｜地鐵舒服坐',
+          badge: '半藏門→丸之內',
+          time: '約 35 分',
+          desc: '搭半藏門線到大手町，轉丸之內線至「新大塚站」步行約 9 分鐘，想避開 JR 轉乘人潮可選這條。',
+          dirOrigin: '錦糸町駅',
+          dirDest: '焼肉 Aburu 大塚',
+          mode: 'transit'
+        }
+      },
+      '2B': {
+        from: '燒肉 Aburu（大塚）',
+        to: '澀谷（宮下公園）',
+        a: {
+          label: '推薦｜山手線直達',
+          badge: 'JR 山手線',
+          time: '約 20-24 分',
+          desc: '走回大塚站搭 JR 山手線（外回／往新宿・澀谷方向）免轉車直達！從澀谷站「宮益坂口／八公口」走 3 分鐘就到宮下公園。',
+          dirOrigin: '大塚駅',
+          dirDest: 'MIYASHITA PARK 渋谷',
+          mode: 'transit'
+        },
+        b: {
+          label: '備案｜早到想省腳力',
+          badge: '計程車 / 副都心',
+          time: '約 25-30 分',
+          desc: '可走去「新大塚」搭丸之內線到池袋轉副都心線（可避開人擠人）；或吃完太撐直接叫 GO 計程車省體力。',
+          dirOrigin: '大塚駅',
+          dirDest: 'SHIBUYA109',
+          mode: 'transit',
+          driverText: '渋谷のMIYASHITA PARKまでお願いします。'
+        }
+      },
+      '2C': {
+        from: '澀谷',
+        to: '新宿（LUMINE / 伊勢丹）',
+        a: {
+          label: '推薦｜JR 直達',
+          badge: '山手線 / 埼京線',
+          time: '約 7-10 分',
+          desc: '搭 JR 山手線（外回）或埼京線直達「新宿站」，從東口／中央東口出去直接連通 LUMINE EST！',
+          dirOrigin: '渋谷駅',
+          dirDest: 'LUMINE EST 新宿',
+          mode: 'transit'
+        },
+        b: {
+          label: '備案｜直衝費南雪',
+          badge: '副都心線',
+          time: '約 10-12 分',
+          desc: '搭東京地鐵副都心線到「新宿三丁目站」，出站直接連通伊勢丹本館 B1，下雨或想先搶 noix de beurre 超方便。',
+          dirOrigin: '渋谷駅',
+          dirDest: '伊勢丹新宿店',
+          mode: 'transit'
+        }
+      },
+      '2D': {
+        from: '新宿（伊勢丹區）',
+        to: '下北澤',
+        a: {
+          label: '推薦｜小田急直達',
+          badge: '小田急線急行',
+          time: '約 7-10 分',
+          desc: '走回新宿站「小田急線」剪票口，搭急行／快速急行直達「下北澤站」！班次超級密集，一眨眼就到。',
+          dirOrigin: '新宿駅',
+          dirDest: '下北沢駅',
+          mode: 'transit'
+        },
+        b: {
+          label: '備案｜提滿戰利品叫車',
+          badge: '計程車 / GO',
+          time: '車程 15-20 分',
+          desc: '新宿買太多大包小包不想擠電車？直接路邊搭車或用 GO 叫車，一趟車資兩人平分超輕鬆！',
+          dirOrigin: '伊勢丹新宿店',
+          dirDest: '下北沢駅',
+          mode: 'driving',
+          driverText: '下北沢駅までお願いします。'
+        }
+      },
+      '2E': {
+        from: '下北澤',
+        to: '錦糸町飯店',
+        a: {
+          label: '推薦｜總武線直回',
+          badge: '小田急→總武線',
+          time: '約 35-40 分',
+          desc: '搭小田急線回新宿站，轉 JR 中央・總武線（黃色各站停車）一路免再換車直達錦糸町！',
+          dirOrigin: '下北沢駅',
+          dirDest: '相鉄フレッサイン 東京錦糸町',
+          mode: 'transit'
+        },
+        b: {
+          label: '備案｜地鐵較有座位',
+          badge: '千代田→半藏門',
+          time: '約 40 分',
+          desc: '搭直通千代田線電車到「表參道站」，同站轉半藏門線（往往有位子坐）直達錦糸町，腳痠救星！',
+          dirOrigin: '下北沢駅',
+          dirDest: '錦糸町駅',
+          mode: 'transit'
+        }
+      },
+      '3A': {
+        from: '錦糸町飯店',
+        to: 'Cafe Yoridocoro（稻村崎）',
+        a: {
+          label: '推薦｜橫須賀→江之電',
+          badge: 'JR 轉江之電',
+          time: '約 75-85 分',
+          desc: '搭 JR 總武線快速／橫須賀線到「鎌倉站」（部分班次免轉車），出站換搭「江之電（往藤澤）」坐 4 站到「稻村崎站」，步行 3 分鐘即達。',
+          dirOrigin: '錦糸町駅',
+          dirDest: 'ヨリドコロ 鎌倉',
+          mode: 'transit'
+        },
+        b: {
+          label: '備案｜先搭空中電車',
+          badge: '單軌→江之電',
+          time: '約 80-90 分',
+          desc: '搭總武線快速到「大船站」，轉超酷的倒掛式「湘南單軌電車」到湘南江之島，再轉江之電往稻村崎！',
+          dirOrigin: '大船駅',
+          dirDest: '稲村ヶ崎駅',
+          mode: 'transit'
+        }
+      },
+      '3B': {
+        from: 'Cafe Yoridocoro',
+        to: 'Espresso D Works 七里ヶ濱',
+        a: {
+          label: '推薦｜海邊散步',
+          badge: '沿海步行',
+          time: '步行 12-15 分',
+          desc: '走出店面沿著湘南國道 134 號海岸人行道散步過去，沿途整片太平洋配遠方江之島超級浪漫！',
+          dirOrigin: 'ヨリドコロ 鎌倉',
+          dirDest: 'Espresso D Works 七里ヶ浜',
+          mode: 'walking'
+        },
+        b: {
+          label: '備案｜搭江之電 1 站',
+          badge: '江之電',
+          time: '約 3-5 分',
+          desc: '風大或想多拍復古電車，直接從稻村崎站搭江之電往藤澤方向 1 站就到「七里ヶ濱站」，走 3 分鐘。',
+          dirOrigin: '稲村ヶ崎駅',
+          dirDest: '七里ヶ浜駅',
+          mode: 'transit'
+        }
+      },
+      '3C': {
+        from: '七里ヶ濱／江之島',
+        to: '錦糸町飯店',
+        a: {
+          label: '推薦｜經鎌倉直回',
+          badge: '江之電→總武快',
+          time: '約 75-85 分',
+          desc: '搭江之電回「鎌倉站」，轉 JR 橫須賀線／總武線快速一路坐回錦糸町（留意列車直通終點，常可直接睡回飯店）。',
+          dirOrigin: '七里ヶ浜駅',
+          dirDest: '錦糸町駅',
+          mode: 'transit'
+        },
+        b: {
+          label: '備案｜體驗倒掛單軌',
+          badge: '江之島→單軌→JR',
+          time: '約 75-85 分',
+          desc: '江之電坐到江之島站，步行換「湘南單軌電車」飛過山丘到「大船站」，再接 JR 橫須賀線快速回錦糸町！',
+          dirOrigin: '湘南江の島駅',
+          dirDest: '錦糸町駅',
+          mode: 'transit'
+        }
+      },
+      '4A': {
+        from: '錦糸町飯店',
+        to: '東京站丸之內北口 2 號',
+        a: {
+          label: '推薦｜JR 免轉車',
+          badge: '總武線快速',
+          time: '約 8-9 分',
+          desc: '錦糸町搭「JR 總武線快速」直達東京站！出站照「丸之內北口」指標上樓，往 2 號集合點走。建議 06:55 前進站買好早餐便當。',
+          dirOrigin: '相鉄フレッサイン 東京錦糸町',
+          dirDest: '東京駅 丸の内北口',
+          mode: 'transit'
+        },
+        b: {
+          label: '備案｜睡過頭叫車',
+          badge: '計程車 / GO',
+          time: '車程 18-25 分',
+          desc: '萬一不小心賴床快遲到了，立刻叫計程車直衝丸之內北口！記得先點下方複製日文給司機。',
+          dirOrigin: '相鉄フレッサイン 東京錦糸町',
+          dirDest: '東京駅 丸の内北口',
+          mode: 'driving',
+          driverText: '東京駅の丸の内北口までお願いします。急いでいます。'
+        }
+      },
+      '4_1': {
+        from: '山中湖',
+        to: '忍野八海',
+        a: {
+          label: '推薦｜跟團專車',
+          badge: '一日遊巴士',
+          time: '車程 15-20 分',
+          desc: '不用帶腦！記得拍好車牌號碼與導遊集合時間，準時上車補暖手、欣賞窗外富士山移動視角。',
+          dirOrigin: '山中湖',
+          dirDest: '忍野八海',
+          mode: 'driving'
+        },
+        b: {
+          label: '備案｜確認集合點',
+          badge: '防走失地圖',
+          time: '自由活動備忘',
+          desc: '萬一不小心跟丟，打開地圖點忍野八海停車場或立刻聯繫導遊通訊軟體。',
+          mapQuery: '忍野八海'
+        }
+      },
+      '4_2': {
+        from: '忍野八海',
+        to: '河口湖大石公園',
+        a: {
+          label: '推薦｜跟團專車',
+          badge: '一日遊巴士',
+          time: '車程 25-30 分',
+          desc: '吃飽暖烘烘上車休息！抵達大石公園先衝自然生活館看伴手禮與買富士山雙色霜淇淋。',
+          dirOrigin: '忍野八海',
+          dirDest: '河口湖 大石公園',
+          mode: 'driving'
+        },
+        b: {
+          label: '備案｜確認集合點',
+          badge: '防走失地圖',
+          time: '自由活動備忘',
+          desc: '冬季富士山區 16:00 後降溫很快，拍完照記得回車上保暖。',
+          mapQuery: '河口湖 大石公園'
+        }
+      },
+      '4_3': {
+        from: '河口湖大石公園',
+        to: '富士山羅森（河口湖站前）',
+        a: {
+          label: '推薦｜跟團專車',
+          badge: '一日遊巴士',
+          time: '車程 15-20 分',
+          desc: '這站只停 20 分鐘，先抓好安全位置拍照再快速衝進去買山梨限定零食或炸雞君！',
+          dirOrigin: '河口湖 大石公園',
+          dirDest: 'ローソン 河口湖駅前店',
+          mode: 'driving'
+        },
+        b: {
+          label: '備案｜確認地標位置',
+          badge: '防走失地圖',
+          time: '注意車道安全',
+          desc: '請務必站在合法行人圍欄內拍照，遵守現場交通引導人員指揮。',
+          mapQuery: 'ローソン 河口湖駅前店'
+        }
+      },
+      '4_4': {
+        from: '富士山羅森',
+        to: '日川時計店',
+        a: {
+          label: '推薦｜跟團專車',
+          badge: '一日遊巴士',
+          time: '車程 15-20 分',
+          desc: '快要接近黃金側光時段！下車走到人行道安全角用 2x–3x 變焦拍壓縮感街景。',
+          dirOrigin: 'ローソン 河口湖駅前店',
+          dirDest: '日川時計店',
+          mode: 'driving'
+        },
+        b: {
+          label: '備案｜確認地標位置',
+          badge: '防走失地圖',
+          time: '嚴禁站路中央',
+          desc: '紅燈與車潮多時切勿跨出車道拍攝，安全第一！',
+          mapQuery: '日川時計店'
+        }
+      },
+      '4_5': {
+        from: '日川時計店',
+        to: '新倉山淺間公園',
+        a: {
+          label: '推薦｜跟團專車',
+          badge: '一日遊巴士',
+          time: '車程 10-15 分',
+          desc: '最後壓軸大景！怕 398 階樓梯太喘，可選擇旁邊的緩坡柏油路慢慢散步上觀景台。',
+          dirOrigin: '日川時計店',
+          dirDest: '新倉山浅間公園',
+          mode: 'driving'
+        },
+        b: {
+          label: '備案｜確認集合點',
+          badge: '防走失地圖',
+          time: '預留 15 分下山',
+          desc: '記得預留充足時間從觀景台走回停車場，避免讓全車久等。',
+          mapQuery: '新倉山浅間公園'
+        }
+      },
+      '4_6': {
+        from: '新倉山淺間公園',
+        to: '新宿西口三井住友銀行',
+        a: {
+          label: '推薦｜跟團專車',
+          badge: '一日遊回程',
+          time: '約 1.5-2 小時',
+          desc: '1/11 為日本國定假日「成人の日」，高速公路回東京容易小塞車，剛好在車上滑手機決定今晚想吃哪家晚餐！',
+          dirOrigin: '新倉山浅間公園',
+          dirDest: '三井住友銀行 新宿西口支店',
+          mode: 'driving'
+        },
+        b: {
+          label: '備案｜解散後確認座標',
+          badge: '晚餐集合點',
+          time: '預計 18:00 抵達',
+          desc: '下車後可直接在下方「話題美食補齊」區點選鴨to葱、牛かつもと村或風雲児開導航！',
+          mapQuery: '三井住友銀行 新宿西口支店'
+        }
+      },
+      '4B': {
+        from: '新宿西口',
+        to: '錦糸町飯店',
+        a: {
+          label: '推薦｜總武線直達',
+          badge: 'JR 各站停車',
+          time: '約 25-28 分',
+          desc: '吃飽回新宿站搭「JR 中央・總武線（黃色各停／往千葉方向）」免轉車一路直達錦糸町！',
+          dirOrigin: '新宿駅',
+          dirDest: '相鉄フレッサイン 東京錦糸町',
+          mode: 'transit'
+        },
+        b: {
+          label: '備案｜快速省幾分鐘',
+          badge: '中央線→總武線',
+          time: '約 22-26 分',
+          desc: '搭 JR 中央線快速（橘色）到「御茶ノ水站」，直接走到對面月台轉總武線各停。玩一天累爆也可以改搭計程車。',
+          dirOrigin: '新宿駅',
+          dirDest: '錦糸町駅',
+          mode: 'transit',
+          driverText: '相鉄フレッサイン 東京錦糸町までお願いします。'
+        }
+      },
+      '5A': {
+        from: '錦糸町飯店',
+        to: '東京迪士尼樂園',
+        a: {
+          label: '推薦｜JR 轉京葉線',
+          badge: '總武快→京葉線',
+          time: '約 40-45 分',
+          desc: '搭 JR 總武線快速 1 站到「東京站」，依指標走地下電動步道約 8～10 分至京葉線月台，搭到「舞濱站」出站步行 5 分入園！',
+          dirOrigin: '錦糸町駅',
+          dirDest: '東京ディズニーランド',
+          mode: 'transit'
+        },
+        b: {
+          label: '備案｜懶人直達計程車',
+          badge: '免走超長轉乘',
+          time: '車程 25-30 分',
+          desc: '不想走東京站超長京葉線連通道，就直接從飯店門口搭 GO 計程車直奔園區門口！',
+          dirOrigin: '相鉄フレッサイン 東京錦糸町',
+          dirDest: '東京ディズニーランド',
+          mode: 'driving',
+          driverText: '東京ディズニーランドまでお願いします。'
+        }
+      },
+      '5B': {
+        from: '東京迪士尼樂園',
+        to: '錦糸町飯店',
+        a: {
+          label: '推薦｜JR 回飯店',
+          badge: '京葉線→總武快',
+          time: '約 40-45 分',
+          desc: '從舞濱站搭 JR 京葉線回東京站，再轉 JR 總武線快速 1 站直達錦糸町。閉園離場人多，記得提前確認 Suica 餘額！',
+          dirOrigin: '東京ディズニーランド',
+          dirDest: '相鉄フレッサイン 東京錦糸町',
+          mode: 'transit'
+        },
+        b: {
+          label: '備案｜腿廢直接叫車',
+          badge: '園區計程車',
+          time: '車程 25-30 分',
+          desc: '扛著大包小包爆米花桶與玩偶玩了一整天，直接到園區外計程車招呼站上車睡回飯店吧！',
+          dirOrigin: '東京ディズニーランド',
+          dirDest: '相鉄フレッサイン 東京錦糸町',
+          mode: 'driving',
+          driverText: '相鉄フレッサイン 東京錦糸町までお願いします。'
+        }
+      },
+      '6A': {
+        from: '錦糸町飯店',
+        to: '成田機場 T2',
+        a: {
+          label: '推薦｜JR 直達免轉車',
+          badge: '總武線快速',
+          time: '約 55-60 分',
+          desc: '走至錦糸町站直接搭「JR 總武線快速（成田空港行・免換車）」直達成田機場第 2 航廈地下站！前一晚記得確認 09:00 左右直達班次。',
+          dirOrigin: '錦糸町駅',
+          dirDest: '成田空港第2ビル駅',
+          mode: 'transit'
+        },
+        b: {
+          label: '備案｜押上轉京成電鐵',
+          badge: '半藏門→Access',
+          time: '約 60-65 分',
+          desc: '搭半藏門線 1 站到「押上站」，轉京成 Access 特急直達成田 T2；若行李爆炸多，也可直接請飯店協助叫送機計程車。',
+          dirOrigin: '錦糸町駅',
+          dirDest: '成田空港 第2ターミナル',
+          mode: 'transit',
+          driverText: '成田空港の第2ターミナルまでお願いします。'
+        }
+      }
+    };
+
+    function renderRouteCard(id) {
+      const r = ROUTES_DATA[id];
+      if (!r) return '';
+      const isOpen = appState.routeAllExpanded || !!appState.routeOpen[id];
+      const choice = appState.routeChoices[id] === 'b' ? 'b' : 'a';
+      const activeOpt = choice === 'b' ? r.b : r.a;
+
+      let actionBtnHtml = '';
+      if (activeOpt.dirOrigin && activeOpt.dirDest) {
+        actionBtnHtml += `
+          <a href="${dirUrl(activeOpt.dirOrigin, activeOpt.dirDest, activeOpt.mode || 'transit')}" target="_blank" rel="noopener" class="btn-pop block w-full text-center bg-[#3B82F6] text-white text-xs font-black py-2 rounded-xl">
+            🗺️ 一鍵開導航路線
+          </a>
+        `;
+      } else if (activeOpt.mapQuery) {
+        actionBtnHtml += `
+          <a href="${searchUrl(activeOpt.mapQuery)}" target="_blank" rel="noopener" class="btn-pop block w-full text-center bg-[#3B82F6] text-white text-xs font-black py-2 rounded-xl">
+            🗺️ 開地圖確認位置
+          </a>
+        `;
+      }
+      if (activeOpt.driverText) {
+        actionBtnHtml += `
+          <button type="button" onclick="copyText(${JSON.stringify(activeOpt.driverText).replace(/"/g, '&quot;')}, '已複製日文給司機！')" class="btn-pop w-full bg-sunny text-ink text-xs font-black py-2 rounded-xl mt-1.5">
+            🚕 複製日文給司機
+          </button>
+        `;
+      }
+
+      return `
+        <div class="timeline-connector">
+          <div class="timeline-dot"></div>
+          <div class="route-card">
+            <button type="button" class="route-header" onclick="toggleRouteOpen('${id}')">
+              <div class="min-w-0 flex-1">
+                <div class="font-jp text-[12px] font-black text-ink truncate">🚃 ${escapeHtml(r.from)} → ${escapeHtml(r.to)}</div>
+                <div class="flex items-center gap-1.5 mt-1 flex-wrap">
+                  <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-white border border-ink text-ink">${escapeHtml(activeOpt.badge)}</span>
+                  <span class="text-[10.5px] font-bold text-[#4B5563]">${escapeHtml(activeOpt.time)}</span>
+                </div>
+              </div>
+              <span class="text-xs font-black text-ink shrink-0">${isOpen ? '▲' : '▼'}</span>
+            </button>
+            ${isOpen ? `
+              <div class="p-2.5 bg-white border-t-2 border-ink space-y-2 fade-in">
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="setRouteChoice('${id}', 'a')" class="route-opt-btn ${choice === 'a' ? 'active-a' : ''}">${escapeHtml(r.a.label)}</button>
+                  <button type="button" onclick="setRouteChoice('${id}', 'b')" class="route-opt-btn ${choice === 'b' ? 'active-b' : ''}">${escapeHtml(r.b.label)}</button>
+                </div>
+                <div class="p-2.5 rounded-xl bg-paper border-2 border-dashed border-[#C7BCA6] text-[11px] font-bold leading-relaxed text-[#374151]">
+                  ${escapeHtml(activeOpt.desc)}
+                </div>
+                <div>${actionBtnHtml}</div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       行程分頁渲染
+    ===================================================================== */
+    const DAYS_META = [
+      { id: 'd1', label: 'D1', color: '#FF6B6B', white: true },
+      { id: 'd2', label: 'D2', color: '#A78BFA', white: true },
+      { id: 'd3', label: 'D3', color: '#38BDF8', white: false },
+      { id: 'd4', label: 'D4', color: '#14B8A6', white: true },
+      { id: 'd5', label: 'D5', color: '#F472B6', white: true },
+      { id: 'd6', label: 'D6', color: '#FFD93D', white: false },
+      { id: 'pending', label: '待排', color: '#1F2937', white: true },
+    ];
+
+    function renderDayTabs() {
+      document.getElementById('dayTabs').innerHTML = DAYS_META.map(d => {
+        const active = appState.activeDay === d.id;
+        return `<button onclick="selectDay('${d.id}')" class="btn-pop shrink-0 px-3.5 py-1.5 rounded-full text-xs font-black"
+          style="background:${active ? d.color : '#FFFFFF'}; color:${active ? (d.white ? '#FFFFFF' : '#1F2937') : '#1F2937'};">${d.label}</button>`;
+      }).join('');
+    }
+    function selectDay(id) {
+      appState.activeDay = id;
+      saveState();
+      renderDayTabs();
+      renderDayContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function spotCard(spotKey, badge, badgeCls, title, desc, query) {
+      return `
+        <div onclick="toggleSpot('${spotKey}')" class="sticker-card-sm spot-card-interactive p-3.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <span class="pill-tag ${badgeCls} mb-1">${badge}</span>
+              <div class="font-jp font-black text-sm leading-snug">${title}</div>
+              ${desc ? `<div class="text-[11px] font-bold text-[#4B5563] mt-0.5 leading-relaxed">${desc}</div>` : ''}
+            </div>
+            ${query ? `<a href="${searchUrl(query)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="btn-pop shrink-0 bg-cream text-ink text-[11px] font-black px-2.5 py-1 rounded-full">🗺️ 地圖</a>` : ''}
+          </div>
+          ${highlightPill(spotKey)}
+          ${renderNearbyHighlights(spotKey)}
+        </div>
+      `;
+    }
+
+    function renderDayContent() {
+      const box = document.getElementById('dayContent');
+      const id = appState.activeDay;
+
+      if (id === 'd1') {
+        box.innerHTML = `
+          <div class="sticker-card p-3.5 mb-2">
+            <div class="washi washi-coral"></div>
+            <span class="pill-tag bg-coral text-white mb-1">DAY 1 · 01/08 週五</span>
+            <h2 class="font-jp text-lg font-black">抵達東京 &amp; 第一晚採買 🍣</h2>
+            <p class="text-[11px] font-bold text-[#4B5563] mt-0.5">點擊卡片即可展開「附近亮點」，或點右上「地圖」直接導航！</p>
+          </div>
+          ${spotCard('d1_flight', '航班 CL126', 'bg-coral text-white', '13:05 高雄機場 KHH T1 → 17:25 成田機場 NRT T2', '出發前請以登機證與航空公司最新公告為準。', '成田空港 第2ターミナル')}
+          ${renderRouteCard('1A')}
+          ${spotCard('d1_sushi', '美食 · 晚餐', 'bg-mint text-white', '根室花丸 立食 立食い寿司 🍣', '錦糸町站共構 TERMINA 商場內就有分店（東京都墨田區江東橋 3-14-5，不用特別繞去東京站/銀座！），無法預約、刷卡與 Suica 皆可；各資訊顯示營業至 21:00（L.O. 20:30，部分資料記為 22:00），若通關較晚請直接啟用備案。', '根室花丸 テルミナ 錦糸町')}
+          ${renderFoodCard('沒趕上根室花丸？錦糸町晚餐備案／宵夜', '晚餐備案 / 宵夜', null, [
+            { name: '炭火焼肉ギュー豚（錦糸町北口）', hot: 'IG/在地激推', meta: '錦糸町站北口徒步 2 分｜週一～週五 17:00–00:00（可線上預約、接受刷卡/Suica）', desc: '木炭現烤平價燒肉，不只有和牛還有豬肉與雞肉，沒趕上根室花丸或逛完唐吉訶德吃宵夜都超讚。', query: '炭火焼肉ギュー豚 錦糸町' },
+            { name: 'なりたけTOKYO 錦糸町店', hot: '深夜拉麵名店', meta: '錦糸町站北口徒步 3 分（墨田區錦糸 3-3-2）', desc: '連巴黎都有分店的超濃郁豬背脂拉麵，營業到深夜（註：舊資訊為 11:00–03:00 週三休，週五晚間出發前建議確認當日公告）。', query: 'なりたけTOKYO 錦糸町店' }
+          ])}
+          ${renderRouteCard('1B')}
+          ${spotCard('d1_donki', '採買', 'bg-sunny text-ink', '唐吉訶德 錦糸町北口店', '墨田區錦糸 2-3-11，09:00–04:00 免稅開到凌晨！第一晚補齊生活小物與伴手禮！', 'ドン・キホーテ 錦糸町北口店')}
+          ${renderRouteCard('1C')}
+          ${spotCard('d1_hotel', '晚安', 'bg-lavender text-white', '回到飯店休息充電（相鐵FRESA INN 東京錦糸町）', '好好休息，明天一早開啟燒肉＋逛街馬拉松！', '相鉄フレッサイン 東京錦糸町')}
+        `;
+        return;
+      }
+
+      if (id === 'd2') {
+        box.innerHTML = `
+          <div class="sticker-card p-3.5 mb-2">
+            <div class="washi washi-lav"></div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="pill-tag bg-lavender text-white mb-1">DAY 2 · 01/09 週六</span>
+                <h2 class="font-jp text-lg font-black">燒肉 → 澀谷 → 新宿 → 下北澤</h2>
+              </div>
+              <div class="text-[10px] font-black bg-[#F3ECFF] border-2 border-ink rounded-xl px-2 py-1 text-right shrink-0">
+                <div>🛏️ 起床 09:30</div>
+                <div>🚃 出發 10:40</div>
+              </div>
+            </div>
+            <details class="mt-2.5 bg-sunny/80 border-2 border-ink rounded-xl px-3 py-1.5">
+              <summary class="text-[11px] font-black cursor-pointer">💡 順路與體力小貼士（點我展開／收合）</summary>
+              <p class="text-[11px] font-bold mt-1 leading-relaxed">
+                大塚（早午）→ 澀谷（午後）→ 新宿（下午茶與逛街）→ 下北澤（傍晚古著香氛咖哩）。若想逛更久，可將新宿 noix de beurre 費南雪提早外帶邊走邊吃！
+              </p>
+            </details>
+          </div>
+          ${renderRouteCard('2A')}
+          <div onclick="toggleSpot('d2_yakiniku')" class="sticker-card-sm spot-card-interactive p-3.5">
+            <div class="flex items-start gap-2.5">
+              <button onclick="event.stopPropagation(); toggleYakiniku()" class="check-box mt-0.5 ${appState.yakinikuDone ? 'checked' : ''}">${appState.yakinikuDone ? '✓' : ''}</button>
+              <div class="flex-1 min-w-0">
+                <span class="pill-tag bg-coral text-white mb-1">美食 · 已預訂 ✓</span>
+                <div class="font-jp font-black text-sm ${appState.yakinikuDone ? 'line-through opacity-75' : ''}">11:30 燒肉 Aburu。大塚店（午間套餐）</div>
+                <div class="text-[11px] font-bold text-coral mt-0.5">午間套餐超人氣燒肉🥩🔥</div>
+              </div>
+              <a href="${searchUrl('焼肉 Aburu 大塚')}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="btn-pop shrink-0 bg-cream text-[11px] font-black px-2.5 py-1 rounded-full">🗺️ 地圖</a>
+            </div>
+            ${highlightPill('d2_yakiniku')}
+            ${renderNearbyHighlights('d2_yakiniku')}
+          </div>
+          ${renderRouteCard('2B')}
+          ${spotCard('d2_shibuya', '購物 · 13:30 澀谷', 'bg-skyPop text-ink', '澀谷（宮下公園、SHIBUYA109）', '澀谷人氣地標一次逛齊！', 'MIYASHITA PARK 渋谷')}
+          ${renderRouteCard('2C')}
+          <div onclick="toggleSpot('d2_shinjuku')" class="sticker-card-sm spot-card-interactive p-3.5">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <span class="pill-tag bg-sunny text-ink">購物 / 美食 · 新宿</span>
+              <a href="${searchUrl('伊勢丹新宿店')}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="btn-pop bg-cream text-[11px] font-black px-2.5 py-1 rounded-full">🗺️ 地圖</a>
+            </div>
+            <div class="space-y-1">
+              <div class="text-xs font-bold">• LUMINE EST Shinjuku ルミネエスト新宿</div>
+              <div class="text-xs font-black text-coral">• noix de beurre 新宿伊勢丹店（費南雪必吃！）</div>
+              <div class="text-xs font-bold">• KIDDYLAND 新宿（三麗鷗）</div>
+            </div>
+            ${highlightPill('d2_shinjuku')}
+            ${renderNearbyHighlights('d2_shinjuku')}
+          </div>
+          ${renderFoodCard('新宿順路下午茶', '下午茶', null, [
+            { name: 'HARBS 新宿 LUMINE EST 店', hot: 'IG/Threads 經典必拍', meta: 'LUMINE EST 新宿 B2F（JR 新宿東口步行 1 分）｜內用 11:00–20:00（L.O. 19:30）／外帶 11:00–21:00', desc: '超人氣招牌水果千層蛋糕，逛累免繞路直接補能量。', query: 'HARBS ルミネエスト新宿店' },
+            { name: 'CAFÉ AALIYA', hot: '老派喫茶話題店', meta: 'JR 新宿中央東口步行約 6 分（新宿 3-1-17 山本大樓 B1F）｜週末營業至 21:00', desc: '三十多年歷史名店，主打超綿密招牌法式吐司。', query: 'CAFE AALIYA 新宿' }
+          ])}
+          ${renderRouteCard('2D')}
+          <div onclick="toggleSpot('d2_shimokita')" class="sticker-card-sm spot-card-interactive p-3.5">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <span class="pill-tag bg-mint text-white">購物 / 美食 · 17:00 下北澤</span>
+              <a href="${searchUrl('glänta 下北沢')}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="btn-pop bg-cream text-[11px] font-black px-2.5 py-1 rounded-full">🗺️ 地圖</a>
+            </div>
+            <div class="space-y-1">
+              <div class="text-xs font-bold">• unu glänta shimokitazawa 💍</div>
+              <div class="text-xs font-bold">• New York Joe（古著）／ Village Vanguard</div>
+              <div class="text-xs font-bold">• APFR TOKYO（香氛品牌）</div>
+              <div class="text-xs font-black text-coral">• Nasu Oyaji 下北沢カレー食堂 茄子おやじ 🍛</div>
+            </div>
+            ${highlightPill('d2_shimokita')}
+            ${renderNearbyHighlights('d2_shimokita')}
+          </div>
+          ${renderRouteCard('2E')}
+          ${renderFoodCard('回飯店宵夜', '宵夜', null, [
+            { name: '炭火焼肉ギュー豚 錦糸町店', hot: '週六 12:00–00:00', meta: '錦糸町站北口徒步 2 分', desc: '玩一天回到錦糸町還想續攤吃肉的絕佳選擇。', query: '炭火焼肉ギュー豚 錦糸町' },
+            { name: 'なりたけTOKYO 錦糸町店', hot: '深夜背脂拉麵', meta: '錦糸町站北口徒步 3 分', desc: '可順道再去唐吉訶德北口店補貨。', query: 'なりたけTOKYO 錦糸町店' }
+          ])}
+          ${spotCard('d2_hotel', '晚安', 'bg-lavender text-white', '回到飯店休息充電 💤', '明天要去鎌倉看海吃早午餐囉！', null)}
+        `;
+        return;
+      }
+
+      if (id === 'd3') {
+        box.innerHTML = `
+          <div class="sticker-card p-3.5 mb-2">
+            <div class="washi washi-sky"></div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="pill-tag bg-skyPop text-ink mb-1">DAY 3 · 01/10 週日</span>
+                <h2 class="font-jp text-lg font-black">鎌倉江之島 🚃</h2>
+              </div>
+              <div class="text-[10px] font-black bg-[#E6F6FE] border-2 border-ink rounded-xl px-2 py-1 text-right shrink-0">
+                <div>🛏️ 起床 09:00</div>
+                <div>🚃 出發 10:00</div>
+              </div>
+            </div>
+          </div>
+          <div class="sticker-card-sm p-3 bg-sunny text-[11px] font-bold mb-2 leading-relaxed">
+            ⚠️ <strong>小提醒：</strong>Cafe Yoridocoro 備註為 09:30，請確認預約時間與起床出發時間（10:00）是否要提前喔！
+            <button onclick="jumpToNotes()" class="btn-pop mt-1.5 bg-white text-[10px] font-black px-2.5 py-1 rounded-full block">🔗 跳轉「工具」記事本備忘</button>
+          </div>
+          ${renderRouteCard('3A')}
+          ${spotCard('d3_cafe', '早午餐 · 09:30', 'bg-coral text-white', 'Cafe Yoridocoro（稻村崎看火車經過早午餐）', '記得確認預約連結與時段！', 'ヨリドコロ 鎌倉')}
+          ${renderRouteCard('3B')}
+          ${spotCard('d3_edw', '午餐 / 海景咖啡', 'bg-skyPop text-ink', 'Espresso D Works yellow 七里ヶ濱', '蛋包飯漢堡排／舒芙蕾鬆餅。', 'Espresso D Works 七里ヶ浜')}
+          ${renderFoodCard('缺漏晚餐（鎌倉/江之島晚上開＋回錦糸町）', '晚餐', '💡 大多數鎌倉小店 17:00 打烊，這幾間開到晚上超救命！', [
+            { name: 'とびっちょ 本店（Tobiccho 江之島本店）', hot: '江之島人氣霸主', meta: '片瀨江之島站徒步 10 分｜11:00–21:00（週日/假日 L.O. 20:30）', desc: 'IG/旅遊社群超紅的生吻仔魚丼・釜揚吻仔魚丼。注意：不接受刷卡，記得備妥日幣現金！', query: 'とびっちょ 本店 江の島' },
+            { name: '真鯛らーめん 麺魚 本店（回錦糸町晚餐）', hot: '錦糸町在地必吃名店', meta: '錦糸町站周邊｜每日 11:00–21:00', desc: '若提早結束江之島行程回到錦糸町趕 20:30 前，這碗濃郁真鯛魚介拉麵超值得。', query: '真鯛らーめん 麺魚 本店' },
+            { name: '炭火焼肉ギュー豚 錦糸町店（晚餐/消夜備案）', hot: '週日營業至 22:00', meta: '錦糸町站北口徒步 2 分', desc: '回錦糸町後想大口吃肉的備案選擇。', query: '炭火焼肉ギュー豚 錦糸町' }
+          ])}
+          ${renderRouteCard('3C')}
+          ${spotCard('d2_hotel', '晚安', 'bg-lavender text-white', '回到飯店休息充電 💤', '明天富士山早起集合，早點休息喔！', null)}
+        `;
+        return;
+      }
+
+      if (id === 'd4') {
+        box.innerHTML = `
+          <div class="sticker-card p-3.5 mb-2">
+            <div class="washi washi-mint"></div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="pill-tag bg-mint text-white mb-1">DAY 4 · 01/11 週一</span>
+                <h2 class="font-jp text-lg font-black">富士山一日遊 🗻</h2>
+              </div>
+              <div class="text-[10px] font-black bg-[#E6FAF8] border-2 border-ink rounded-xl px-2 py-1 text-right shrink-0">
+                <div>🛏️ 起床 06:00</div>
+                <div>🚃 出發 06:50</div>
+              </div>
+            </div>
+            <div class="mt-2 p-2 rounded-xl bg-coral/15 border-2 border-ink text-[11px] font-black text-ink">
+              ⚠️ 日本「成人の日」國定假日！部分餐廳公休，已於下方晚餐區特別避雷。
+            </div>
+          </div>
+          ${renderRouteCard('4A')}
+          ${renderFoodCard('超早外帶早餐（帶上巴士吃）', '早餐', null, [
+            { name: '駅弁屋 祭（Gransta 東京・八重洲中央口改札）', hot: 'Threads 超推儀式感', meta: 'JR 東京站內｜05:30–22:00 全年無休（可刷卡/Suica）', desc: '集合前衝去買，集結超過百種～200 種日本全國人氣鐵路便當（如造型便當、和牛便當），上巴士慢慢吃。', query: '駅弁屋 祭 グランスタ東京' }
+          ])}
+          <div class="sticker-card p-3.5 bg-sunny mb-1">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="pill-tag bg-ink text-sunny mb-1">❗ 集合時間 07:20</span>
+                <div class="font-jp text-base font-black">📌 東京站丸之內北口 2 號</div>
+                <p class="text-[11px] font-bold text-[#374151] mt-1 leading-relaxed">務必提早 10 分鐘抵達，記得戴毛帽手套暖暖包，山下氣溫常常接近零度！</p>
+              </div>
+              <a href="${searchUrl('東京駅 丸の内北口')}" target="_blank" rel="noopener" class="btn-pop shrink-0 bg-white text-[11px] font-black px-2.5 py-1 rounded-full">🗺️ 地圖</a>
+            </div>
+          </div>
+          <div class="timeline-connector"><div class="timeline-dot" style="background:#14B8A6;"></div><span class="pill-tag bg-[#E6FAF8] text-ink">🚌 一日遊專車出發</span></div>
+          ${spotCard('d4_yamanaka', '景點 · 10:00', 'bg-mint text-white', '山中湖（40min）', '欣賞白天鵝與富士山湖畔大景。', '山中湖')}
+          ${renderRouteCard('4_1')}
+          ${spotCard('d4_oshino', '景點 · 11:00', 'bg-mint text-white', '忍野八海（1hr10min）', '清澈寶石藍泉池與暖手烤草餅。', '忍野八海')}
+          ${renderFoodCard('趁忍野八海 1hr10m 自由吃！', '午餐小吃', null, [
+            { name: '池本茶屋 / 磯揚MARU天 / 手燒堂 / 渡邊食品', hot: '忍野八海內步行即達', meta: '快速不誤集合！', desc: '推薦先吃「池本茶屋」現磨湧泉蕎麥麵＋炭烤山女魚/岩魚，再邊走邊吃「磯揚MARU天」現炸起司/蝦美乃滋/章魚魚漿棒、「渡邊食品」熱烤艾草紅豆草餅、「手燒堂」愛心造型現烤仙貝。', query: '忍野八海 池本茶屋' }
+          ])}
+          ${renderRouteCard('4_2')}
+          ${spotCard('d4_oishi', '景點 · 12:40', 'bg-mint text-white', '河口湖大石公園（40min）', '可順路去旁側「河口湖自然生活館」（冬季賣店至 17:15、咖啡廳至 16:15）或「富士大石ハナテラス」（約 10:00–17:00）補個甜點熱飲。', '河口湖 大石公園')}
+          ${renderRouteCard('4_3')}
+          ${spotCard('d4_lawson', '景點 · 13:30', 'bg-mint text-white', '富士山羅森（20min）', '超紅打卡點，拍完記得安全第一！', 'ローソン 河口湖駅前店')}
+          ${renderRouteCard('4_4')}
+          ${spotCard('d4_hikawa', '景點 · 14:10', 'bg-mint text-white', '日川時計店（20min）', '復古天梯商店街拍富士山。', '日川時計店')}
+          ${renderRouteCard('4_5')}
+          ${spotCard('d4_arakura', '景點 · 15:10', 'bg-mint text-white', '棧間公園（新倉山淺間公園，1hr）', '朱紅五重塔與富士山經典構圖。', '新倉山浅間公園')}
+          ${renderRouteCard('4_6')}
+          <div onclick="toggleSpot('d4_shinjuku')" class="sticker-card-sm spot-card-interactive p-3.5">
+            <div class="flex items-start gap-2.5">
+              <button onclick="event.stopPropagation(); toggleD4Dinner()" class="check-box mt-0.5 ${appState.d4DinnerDone ? 'checked' : ''}">${appState.d4DinnerDone ? '✓' : ''}</button>
+              <div class="flex-1 min-w-0">
+                <span class="pill-tag bg-skyPop text-ink mb-1">18:00 解散</span>
+                <div class="font-jp font-black text-sm">抵達新宿西口三井住友銀行</div>
+                <div class="text-[11px] font-bold text-[#4B5563] mt-0.5 ${appState.d4DinnerDone ? 'line-through opacity-60' : ''}">
+                  晚餐待定：${appState.d4DinnerName ? escapeHtml(appState.d4DinnerName) : '尚未決定'}
+                </div>
+                <div class="flex gap-1.5 mt-2" onclick="event.stopPropagation()">
+                  <input id="d4DinnerInput" type="text" value="${escapeHtml(appState.d4DinnerName)}" placeholder="輸入想吃的餐廳..." class="flex-1 min-w-0 border-2 border-ink rounded-xl px-2.5 py-1 text-xs font-bold bg-paper focus:outline-none" />
+                  <button onclick="saveD4Dinner()" class="btn-pop bg-mint text-white text-xs font-black px-3 rounded-xl">儲存</button>
+                </div>
+              </div>
+              <a href="${searchUrl('新宿站附近餐廳')}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="btn-pop shrink-0 bg-cream text-[11px] font-black px-2.5 py-1 rounded-full">🗺️ 地圖</a>
+            </div>
+            ${highlightPill('d4_shinjuku')}
+            ${renderNearbyHighlights('d4_shinjuku')}
+          </div>
+          ${renderFoodCard('解決「晚餐待定」！新宿西口 IG/Threads 爆紅晚餐', '晚餐', '⚠️ <strong>假日避雷小貼士：</strong>新宿西口知名的「すき焼伊吹」週日與國定假日公休，1/11 為日本「成人の日」國定假日，已特別避開！', [
+            { name: '拉麵 鴨to葱 新宿西口店', hot: 'IG/Threads 洗版神店', meta: '西新宿 7-9-12（距新宿西口站約 440m）｜10:00–翌 04:00（可刷卡/電子支付）', desc: '上野排隊神店分店，僅用「鴨肉・蔥・水」熬煮的超清甜鴨湯拉麵，開到凌晨完全免擔心晚到！', query: 'らーめん鴨to葱 新宿西口店' },
+            { name: '牛かつ もと村 新宿本店／西新宿店', hot: '爆紅石板現煎炸牛排', meta: '距新宿西口 1–3 分鐘｜新宿本店 11:00–22:00、L.O. 21:30，全年無休', desc: '外酥內嫩的半熟炸牛排自己放小石板滋滋烤，旅遊社群熱度超高！', query: '牛かつもと村 新宿本店' },
+            { name: '風雲児 新宿本店（備案）', hot: '傳奇排隊沾麵', meta: 'JR 新宿站南口徒步 6 分｜17:00–21:00（湯頭售完為止）', desc: '濃厚雞魚介沾麵名店，下巴士直衝剛剛好。', query: '風雲児 新宿' }
+          ])}
+          ${renderRouteCard('4B')}
+          ${spotCard('d2_hotel', '晚安', 'bg-lavender text-white', '回到飯店休息充電 💤', '明天就是東京迪士尼夢幻日！', null)}
+        `;
+        return;
+      }
+
+      if (id === 'd5') {
+        box.innerHTML = `
+          <div class="sticker-card p-3.5 mb-2">
+            <div class="washi washi-lav"></div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="pill-tag bg-pinkPop text-white mb-1">DAY 5 · 01/12 週二</span>
+                <h2 class="font-jp text-lg font-black">🪄 Tokyo Disneyland ✨</h2>
+              </div>
+              <div class="text-[10px] font-black bg-[#FFF0F6] border-2 border-ink rounded-xl px-2 py-1 text-right shrink-0">
+                <div>🛏️ 起床 08:00</div>
+                <div>🚃 出發 09:00</div>
+              </div>
+            </div>
+          </div>
+          ${renderRouteCard('5A')}
+          ${spotCard('d5_disney', '景點 · 全天魔法', 'bg-pinkPop text-white', '🪄 Tokyo Disneyland 東京迪士尼樂園 ✨', '好好享受一整天的夢幻王國！', '東京ディズニーランド')}
+          ${renderFoodCard('園內必吃美食攻略（2026 粉絲票選＋Threads 話題）', '午餐 / 下午茶 / 晚餐', null, [
+            { name: '紅心女王宴會大廳（夢幻樂園・主題正餐）', hot: '約 450 席免預約', meta: '《愛麗絲夢遊仙境》城堡自助餐廳｜避開 12:00–14:00 尖峰', desc: '室內超好拍！招牌燒側腹牛扒、日式起司漢堡排。', query: 'クイーン・オブ・ハートのバンケットホール' },
+            { name: '最佳美國鬆餅公司（世界市集・米奇窩夫）', hot: 'IG 經典必拍', meta: '重要攻略：現僅限使用迪士尼行動點餐（Disney Mobile Order）', desc: '入園記得先用 App 預約時段，可愛米奇臉鬆餅超好拍！', query: 'グレートアメリカン・ワッフルカンパニー' },
+            { name: '邊走邊吃排行精選', hot: '人氣小吃', meta: '各園區散步隨時補能量', desc: '探險樂園「奧爾良咖啡亭」秋葵濃湯（粉絲票選第 1 名，冬天超暖胃！）｜西部樂園 煙燻火雞腿（超大支兩人分剛好）｜焦糖布丁風吉拿棒（探險/西部樂園，爆漿內餡）｜明日樂園 小綠人麻糬｜夢幻樂園 煙肉菠蘿薄餅｜卡通城 春卷。', query: 'カフェ・オーリンズ 東京ディズニーランド' }
+          ])}
+          <div class="sticker-card-sm p-3.5 bg-[#FFF5F9] my-2">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-black">🎀 迪士尼當日備忘</span>
+              <span class="pill-tag bg-pinkPop text-white text-[10px]">自動儲存</span>
+            </div>
+            <textarea id="disneyMemoInput" rows="3" placeholder="可記抽到的秀／必買清單／爆米花桶..." class="w-full border-2 border-ink rounded-xl p-2.5 text-xs font-bold bg-white focus:outline-none" oninput="saveDisneyNote()">${escapeHtml(appState.disneyNote)}</textarea>
+          </div>
+          ${renderRouteCard('5B')}
+          ${renderFoodCard('出園後晚餐／回錦糸町宵夜', '晚餐 / 宵夜', null, [
+            { name: 'IKSPIARI 伊克斯皮兒莉（舞濱站南口步行 1–2 分）', hot: '營業至 22:30', meta: '2F 還有 2025 年 7 月翻新開幕的日本最大級迪士尼商店（營業至 21:00）！', desc: '推薦 KUA\'AINA（2F 夏威夷漢堡，11:00–23:00）、人形町今半（4F 壽喜燒，晚餐 17:00–22:00 L.O. 21:00）、築地玉壽司（4F 壽司，至 23:00）。', query: 'イクスピアリ' },
+            { name: '錦糸町飯店宵夜備案', hot: '開到深夜', meta: '錦糸町站北口步行 2–3 分', desc: '炭火焼肉ギュー豚（週二開到 00:00）或 なりたけTOKYO 錦糸町店。', query: '炭火焼肉ギュー豚 錦糸町' }
+          ])}
+          ${spotCard('d2_hotel', '晚安', 'bg-lavender text-white', '回到飯店休息充電 💤', '收拾戰利品，明天平安回家囉！', null)}
+        `;
+        return;
+      }
+
+      if (id === 'd6') {
+        box.innerHTML = `
+          <div class="sticker-card p-3.5 mb-2">
+            <div class="washi washi-sunny"></div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="pill-tag bg-sunny text-ink mb-1">DAY 6 · 01/13 週三</span>
+                <h2 class="font-jp text-lg font-black">平～安回臺灣～～ 🇹🇼</h2>
+              </div>
+              <div class="text-[10px] font-black bg-cream border-2 border-ink rounded-xl px-2 py-1 text-right shrink-0">
+                <div>🛏️ 起床 08:30</div>
+                <div>🚃 出發 09:00</div>
+              </div>
+            </div>
+          </div>
+          ${renderRouteCard('6A')}
+          ${spotCard('d6_airport', '航班 CL103', 'bg-sunny text-ink', '13:20 回程航班 CL103（NRT T2 → KHH T1 16:50）', '小剪刀放託運、行動電源隨身，確認護照與免稅物品！', '成田空港 第2ターミナル')}
+          ${renderFoodCard('機場安檢後最後一餐：JAPAN FOOD HALL', '早午餐 / 下午茶', '📍 T2 主樓 2F「JAPAN FOOD HALL」（07:30–22:00）聚集 10 間名店，可刷卡！', [
+            { name: '銀座 篝', hot: 'IG/Threads TOP 1', meta: '米其林推薦濃厚雞白湯拉麵', desc: '離境前必拍的頂級雞白湯拉麵，滑順濃郁超暖胃。', query: '銀座 篝 成田空港' },
+            { name: '四代目菊川', hot: '一本鰻視覺震撼', meta: '名古屋 90 年鰻魚名店', desc: '招牌「一本鰻」整尾現烤，外酥內嫩超奢華。', query: 'うなぎ四代目菊川 成田空港' },
+            { name: '京都勝牛', hot: '機場限定和牛三明治', meta: '高溫快炸 60 秒炸牛排', desc: '香脆多汁炸牛排與限定和牛三明治都非常搶手。', query: '京都勝牛 成田空港' },
+            { name: 'FRUIT PARLOR Mi\'z', hot: '藝術品級聖代', meta: '橫濱老字號水信打造', desc: '新鮮當季水果聖代，為旅程畫下完美甜點收尾。', query: 'FRUIT PARLOR Mi\'z 成田空港' },
+            { name: '神乃珈琲', hot: '職人手沖＆布丁', meta: '質感咖啡空間', desc: '搭機前慢慢喝杯手沖咖啡配好評布丁。', query: '神乃珈琲 成田空港' }
+          ])}
+          ${spotCard('d2_hotel', '平安返家', 'bg-coral text-white', '平～安回臺灣～～ 🇹🇼', '帶著滿滿回憶與戰利品回家囉！', null)}
+        `;
+        return;
+      }
+
+      if (id === 'pending') {
+        const zones = {
+          blue: { bg: '#E6F2FF', label: '鎌倉區' },
+          yellow: { bg: '#FFF7CE', label: '日本橋／人形町區' },
+          pink: { bg: '#FFE8EF', label: '澀谷／新宿區' },
+          mint: { bg: '#E4FAF6', label: '其他區' },
+        };
+        box.innerHTML = `
+          <div class="sticker-card p-3.5 mb-3">
+            <div class="washi washi-sunny"></div>
+            <h2 class="font-jp text-lg font-black mb-1">💭 待排行程（Wishlist）</h2>
+            <span class="pill-tag bg-sunny text-ink">點擊卡片即可展開「附近亮點」</span>
+          </div>
+          <div class="space-y-2.5 mb-4">
+            ${appState.pendingItems.map(item => {
+              const z = zones[item.zone] || zones.blue;
+              const hasExtra = !!NEARBY_HIGHLIGHTS[item.id];
+              return `
+                <div ${hasExtra ? `onclick="toggleSpot('${item.id}')"` : ''} class="sticker-card-sm ${hasExtra ? 'spot-card-interactive' : ''} p-3.5" style="background:${z.bg};">
+                  <div class="flex items-start gap-2.5">
+                    <button onclick="event.stopPropagation(); togglePending('${item.id}')" class="check-box mt-0.5 ${item.done ? 'checked' : ''}">${item.done ? '✓' : ''}</button>
+                    <div class="flex-1 min-w-0">
+                      <span class="pill-tag bg-white text-ink mb-1">${z.label}</span>
+                      <div class="font-jp font-black text-sm ${item.done ? 'line-through opacity-60' : ''}">${escapeHtml(item.title)}</div>
+                      ${item.note ? `<div class="text-[11px] font-bold text-[#4B5563] mt-0.5">${escapeHtml(item.note)}</div>` : ''}
+                    </div>
+                    <div class="flex flex-col items-end gap-1.5">
+                      <a href="${searchUrl(item.query || item.title)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="btn-pop bg-white text-[11px] font-black px-2.5 py-1 rounded-full">🗺️ 地圖</a>
+                      ${item.custom ? `<button onclick="event.stopPropagation(); deletePending('${item.id}')" class="text-[11px] font-black text-coral underline">刪除</button>` : ''}
+                    </div>
+                  </div>
+                  ${hasExtra ? highlightPill(item.id) : ''}
+                  ${hasExtra ? renderNearbyHighlights(item.id) : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div class="sticker-card-sm p-3.5">
+            <div class="text-xs font-black mb-2">＋ 新增自訂待排地點</div>
+            <div class="flex gap-2 mb-2">
+              <select id="newPendingZone" class="border-2 border-ink rounded-xl px-2 py-1.5 text-xs font-bold bg-paper">
+                <option value="blue">鎌倉區</option>
+                <option value="yellow">日本橋區</option>
+                <option value="pink">澀谷新宿</option>
+                <option value="mint">其他區</option>
+              </select>
+              <input id="newPendingTitle" type="text" placeholder="地點名稱..." class="flex-1 min-w-0 border-2 border-ink rounded-xl px-3 py-1.5 text-xs font-bold bg-paper" />
+            </div>
+            <input id="newPendingNote" type="text" placeholder="備註（選填）" class="w-full border-2 border-ink rounded-xl px-3 py-1.5 text-xs font-bold bg-paper mb-2" />
+            <button onclick="addPendingItem()" class="btn-pop w-full bg-ink text-white text-xs font-black py-2 rounded-xl">加入待排清單</button>
+          </div>
+        `;
+      }
+    }
+
+    function toggleYakiniku() { appState.yakinikuDone = !appState.yakinikuDone; saveState(); renderDayContent(); }
+    function toggleD4Dinner() { appState.d4DinnerDone = !appState.d4DinnerDone; saveState(); renderDayContent(); }
+    function saveD4Dinner() {
+      appState.d4DinnerName = document.getElementById('d4DinnerInput').value.trim();
+      saveState(); renderDayContent(); showToast('已儲存晚餐待辦！');
+    }
+    function saveDisneyNote() {
+      appState.disneyNote = document.getElementById('disneyMemoInput').value;
+      saveState();
+    }
+    function togglePending(id) {
+      const it = appState.pendingItems.find(x => x.id === id);
+      if (it) { it.done = !it.done; saveState(); renderDayContent(); }
+    }
+    function addPendingItem() {
+      const zone = document.getElementById('newPendingZone').value;
+      const title = document.getElementById('newPendingTitle').value.trim();
+      const note = document.getElementById('newPendingNote').value.trim();
+      if (!title) return showToast('請輸入地點名稱喔！');
+      appState.pendingItems.push({ id: 'pd_' + Date.now(), zone, title, note, query: title, done: false, custom: true });
+      saveState(); renderDayContent(); showToast('已加入待排地點 ✨');
+    }
+    function deletePending(id) {
+      appState.pendingItems = appState.pendingItems.filter(x => x.id !== id);
+      saveState(); renderDayContent(); showToast('已刪除待排項目');
+    }
+
+    /* =====================================================================
+       行前清單
+    ===================================================================== */
+    const CHECK_CATS = [
+      { key: 'prep', label: '📝 行前準備' },
+      { key: 'money', label: '💳 基本證件與支付' },
+      { key: 'elec', label: '📷 電子用品' },
+      { key: 'cloth', label: '👗 衣物與配件' },
+      { key: 'personal', label: '🧴 個人物品與藥物' },
+    ];
+
+    function renderChecklist() {
+      let total = 0, done = 0;
+      document.getElementById('checklistContainer').innerHTML = CHECK_CATS.map(cat => {
+        const list = appState.checklist[cat.key] || [];
+        total += list.length;
+        const cDone = list.filter(i => i.done).length;
+        done += cDone;
+        return `
+          <details class="sticker-card-sm p-3.5" open>
+            <summary class="flex items-center justify-between cursor-pointer list-none gap-2">
+              <span class="font-jp text-sm font-black">${cat.label}</span>
+              <span class="pill-tag bg-cream text-ink">${cDone}/${list.length}</span>
+            </summary>
+            <div class="mt-2 pt-1 space-y-1">
+              ${list.map(item => `
+                <div class="flex items-start gap-2.5 py-2 border-b border-dashed border-[#E6DFD0] last:border-b-0">
+                  <button onclick="toggleCheck('${cat.key}','${item.id}')" class="check-box mt-0.5 ${item.done ? 'checked' : ''}">${item.done ? '✓' : ''}</button>
+                  <div class="flex-1 min-w-0">
+                    <div class="text-xs font-bold leading-snug ${item.done ? 'line-through opacity-55' : ''}">
+                      ${escapeHtml(item.text)}
+                      ${item.badge ? `<span class="ml-1 inline-block text-[10px] font-black px-1.5 py-0.5 rounded-full border border-ink ${item.badgeCls || 'bg-sunny text-ink'}">${escapeHtml(item.badge)}</span>` : ''}
+                    </div>
+                    ${item.vjw ? `<button onclick="openModal('vjwModal')" class="btn-pop mt-1 bg-[#E6F6FE] text-[10px] font-black px-2 py-0.5 rounded-full">簡易填寫教學 ↗</button>` : ''}
+                  </div>
+                  ${item.custom ? `<button onclick="deleteCheck('${cat.key}','${item.id}')" class="text-xs font-black text-coral px-1">×</button>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </details>
+        `;
+      }).join('');
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      document.getElementById('checklistSummary').textContent = `已完成 ${done} / ${total} 項`;
+      document.getElementById('checklistPercent').textContent = `${pct}%`;
+      document.getElementById('checklistBar').style.width = `${pct}%`;
+      document.getElementById('checklistCongrats').classList.toggle('hidden', !(total > 0 && done === total));
+    }
+    function toggleCheck(catKey, id) {
+      const it = (appState.checklist[catKey] || []).find(i => i.id === id);
+      if (it) { it.done = !it.done; saveState(); renderChecklist(); }
+    }
+    function addChecklistItem() {
+      const catKey = document.getElementById('newCheckCat').value;
+      const input = document.getElementById('newCheckText');
+      const text = input.value.trim();
+      if (!text) return showToast('請輸入項目名稱喔！');
+      appState.checklist[catKey].push({ id: 'u_' + Date.now(), text, done: false, custom: true });
+      input.value = ''; saveState(); renderChecklist(); showToast('已加入清單 ✅');
+    }
+    function deleteCheck(catKey, id) {
+      appState.checklist[catKey] = (appState.checklist[catKey] || []).filter(i => i.id !== id);
+      saveState(); renderChecklist(); showToast('已刪除項目');
+    }
+    function resetChecklist() {
+      appState.checklist = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+      saveState(); renderChecklist(); showToast('已重置預設清單 ↺');
+    }
+
+    /* =====================================================================
+       日語分頁（16 句）
+    ===================================================================== */
+    const JP_CATS = ['全部', '點餐', '交通', '購物', '救急・稱讚'];
+    let activeJpCat = '全部';
+    const JP_PHRASES = [
+      { cat: '點餐', zh: '請問有兩位的位置嗎？', jp: '二人です。席はありますか？', kana: 'ふたりです。せきはありますか？', romaji: 'Futari desu. Seki wa arimasu ka?' },
+      { cat: '點餐', zh: '我要外帶。', jp: 'テイクアウトでお願いします。', kana: 'ていくあうとでおねがいします。', romaji: 'Teikuauto de onegaishimasu.' },
+      { cat: '點餐', zh: '請問有中文菜單嗎？', jp: '中国語のメニューはありますか？', kana: 'ちゅうごくごのめにゅーはありますか？', romaji: 'Chūgokugo no menyū wa arimasu ka?' },
+      { cat: '點餐', zh: '請給我無糖的。', jp: '無糖のをください。', kana: 'むとうのをください。', romaji: 'Mutō no o kudasai.' },
+      { cat: '點餐', zh: '我要結帳（可以刷卡／西瓜卡嗎？）', jp: 'お会計お願いします。カードかSuicaは使えますか？', kana: 'おかいけいおねがいします。かーどかSuicaはつかえますか？', romaji: 'Okaikei onegaishimasu. Kādo ka Suica wa tsukaemasu ka?' },
+      { cat: '交通', zh: '請載我去這間飯店。', jp: '相鉄フレッサイン 東京錦糸町までお願いします。', kana: 'そうてつふれっさいん とうきょうきんしちょうまでおねがいします。', romaji: 'Sōtetsu Fressa Inn Tōkyō Kinshichō made onegaishimasu.' },
+      { cat: '交通', zh: '請載我去這裡。', jp: 'ここまでお願いします。', kana: 'ここまでおねがいします。', romaji: 'Koko made onegaishimasu.' },
+      { cat: '交通', zh: '這班車有到錦糸町嗎？', jp: 'この電車は錦糸町に止まりますか？', kana: 'このでんしゃはきんしちょうにとまりますか？', romaji: 'Kono densha wa Kinshichō ni tomarimasu ka?' },
+      { cat: '購物', zh: '可以免稅嗎？', jp: '免税できますか？', kana: 'めんぜいできますか？', romaji: 'Menzei dekimasu ka?' },
+      { cat: '購物', zh: '請問可以拍照嗎？', jp: '写真を撮ってもいいですか？', kana: 'しゃしんをとってもいいですか？', romaji: 'Shashin o tottemo ii desu ka?' },
+      { cat: '購物', zh: '請問有全新的／其他尺寸嗎？', jp: '新しいの／他のサイズはありますか？', kana: 'あたらしいの／ほかのさいずはありますか？', romaji: 'Atarashii no / Hoka no saizu wa arimasu ka?' },
+      { cat: '購物', zh: '請幫我用袋子裝。', jp: '袋をください。', kana: 'ふくろをください。', romaji: 'Fukuro o kudasai.' },
+      { cat: '救急・稱讚', zh: '超可愛！', jp: 'かわいい！', kana: 'かわいい！', romaji: 'Kawaii!' },
+      { cat: '救急・稱讚', zh: '超級好吃！', jp: 'すごくおいしいです！', kana: 'すごくおいしいです！', romaji: 'Sugoku oishii desu!' },
+      { cat: '救急・稱讚', zh: '請問洗手間在哪裡？', jp: 'トイレはどこですか？', kana: 'といれはどこですか？', romaji: 'Toire wa doko desu ka?' },
+      { cat: '救急・稱讚', zh: '我東西不見了，可以幫忙嗎？', jp: '落とし物をしました。助けていただけますか？', kana: 'おとしものをしました。たすけていただけますか？', romaji: 'Otoshimono o shimashita. Tasukete itadakemasu ka?' },
+    ];
+
+    function renderJpFilter() {
+      document.getElementById('jpFilterBar').innerHTML = JP_CATS.map(c => `
+        <button onclick="setJpCat('${c}')" class="btn-pop shrink-0 px-3 py-1 rounded-full text-xs font-black ${c === activeJpCat ? 'bg-sunny text-ink' : 'bg-cream text-ink'}">${c}</button>
+      `).join('');
+    }
+    function setJpCat(cat) { activeJpCat = cat; renderJpFilter(); renderJpList(); }
+    function renderJpList() {
+      const filtered = activeJpCat === '全部' ? JP_PHRASES : JP_PHRASES.filter(p => p.cat === activeJpCat);
+      document.getElementById('jpList').innerHTML = filtered.map((p, idx) => `
+        <div class="sticker-card-sm p-3.5">
+          <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
+            <span class="pill-tag bg-lavender text-white">${p.cat}</span>
+            <div class="flex gap-1">
+              <button onclick="speakJP(${JSON.stringify(p.jp).replace(/"/g, '&quot;')})" class="btn-pop bg-sunny text-[10.5px] font-black px-2 py-1 rounded-full">🔊 發音</button>
+              <button onclick="copyText(${JSON.stringify(p.jp).replace(/"/g, '&quot;')}, '已複製日語！')" class="btn-pop bg-mint text-white text-[10.5px] font-black px-2 py-1 rounded-full">複製</button>
+              <button onclick="openJpBig(${idx})" class="btn-pop bg-skyPop text-ink text-[10.5px] font-black px-2 py-1 rounded-full">放大出示</button>
+            </div>
+          </div>
+          <div class="font-jp text-base font-black text-ink">${p.jp}</div>
+          <div class="font-jp text-xs font-bold text-coral mt-0.5">${p.kana}</div>
+          <div class="text-[11px] font-bold text-[#6B7280]">${p.romaji}</div>
+          <div class="text-xs font-black text-ink mt-1.5 pt-1.5 border-t border-dashed border-[#E6DFD0]">${p.zh}</div>
+        </div>
+      `).join('');
+    }
+    function speakJP(text) {
+      try {
+        if (!('speechSynthesis' in window)) return showToast('此瀏覽器不支援語音，請改用「放大出示」');
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'ja-JP';
+        u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        showToast('無法播放語音，請改用「放大出示」');
+      }
+    }
+    function openJpBig(idx) {
+      const filtered = activeJpCat === '全部' ? JP_PHRASES : JP_PHRASES.filter(p => p.cat === activeJpCat);
+      const p = filtered[idx];
+      if (!p) return;
+      document.getElementById('jpBigText').textContent = p.jp;
+      document.getElementById('jpBigKana').textContent = p.kana;
+      document.getElementById('jpBigRomaji').textContent = p.romaji;
+      document.getElementById('jpBigZh').textContent = p.zh;
+      document.getElementById('jpBigSpeakBtn').onclick = () => speakJP(p.jp);
+      document.getElementById('jpBigCopyBtn').onclick = () => copyText(p.jp, '已複製日語！');
+      openModal('jpBigModal');
+    }
+
+    /* =====================================================================
+       匯率與旅途記事本
+    ===================================================================== */
+    function initTools() {
+      document.getElementById('rateInput').value = appState.rate;
+      document.getElementById('taxFreeToggle').checked = appState.taxFree;
+      document.getElementById('mainMemoInput').value = appState.mainMemo || '';
+    }
+    function getRate() {
+      const r = parseFloat(document.getElementById('rateInput').value);
+      return isNaN(r) || r <= 0 ? 0.21 : r;
+    }
+    function onRateChange() { appState.rate = document.getElementById('rateInput').value; saveState(); convertFromJPY(); }
+    function onTaxToggle() { appState.taxFree = document.getElementById('taxFreeToggle').checked; saveState(); convertFromJPY(); }
+    function convertFromJPY() {
+      const jpy = parseFloat(document.getElementById('jpyInput').value);
+      if (isNaN(jpy)) return document.getElementById('twdInput').value = '';
+      document.getElementById('twdInput').value = Math.round((appState.taxFree ? jpy * 0.9 : jpy) * getRate());
+    }
+    function convertFromTWD() {
+      const twd = parseFloat(document.getElementById('twdInput').value);
+      if (isNaN(twd)) return document.getElementById('jpyInput').value = '';
+      const base = twd / getRate();
+      document.getElementById('jpyInput').value = Math.round(appState.taxFree ? base / 0.9 : base);
+    }
+    function setQuickJPY(val) { document.getElementById('jpyInput').value = val; convertFromJPY(); }
+
+    function saveMainMemo() {
+      appState.mainMemo = document.getElementById('mainMemoInput').value;
+      saveState();
+      const b = document.getElementById('memoSavedBadge');
+      if (b) b.textContent = '已自動儲存 ✓';
+    }
+    function insertMemoTemplate(prefix) {
+      const ta = document.getElementById('mainMemoInput');
+      const cur = ta.value;
+      ta.value = cur ? `${cur}\n${prefix}` : prefix;
+      ta.focus();
+      saveMainMemo();
+      showToast('已插入欄位！');
+    }
+    function copyAllMemo() {
+      const txt = document.getElementById('mainMemoInput').value;
+      if (!txt.trim()) return showToast('記事本目前是空的喔！');
+      copyText(txt, '已複製全部筆記！');
+    }
+
+    /* =====================================================================
+       初始化
+    ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      updateToggleAllButtons();
+      renderDayTabs();
+      renderDayContent();
+      renderChecklist();
+      renderJpFilter();
+      renderJpList();
+      initTools();
+      switchTab(appState.activeTab);
+    });
+  </script>
+</body>
+</html>
